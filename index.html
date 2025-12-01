@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoInvent - AI-Powered Patent Protection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="logo">
+                <img src="https://www.figma.com/api/mcp/asset/add2a105-c477-4017-afdd-05b1e11441bd" alt="AutoInvent Logo">
+            </div>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <p>For Entrepreneurs</p>
+                    <p>For Lawyers</p>
+                    <p>Learn</p>
+                </div>
+                <button class="cta-button">Join Waitlist</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-illustration">
+                <img class="lightbulb" src="https://www.figma.com/api/mcp/asset/0a4363d0-d271-4c47-a640-acfda2a64d66" alt="Lightbulb">
+                <div class="file-icon-container">
+                    <img src="https://www.figma.com/api/mcp/asset/1e342a5e-617f-4f84-839a-058e01843c5c" alt="File Icon">
+                </div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">Protect your idea in minutes.</h1>
+                <div class="hero-text-container">
+                    <p class="hero-subtitle">AutoInvent turns your ideas into ready-to-file provisional patents — fast, easy, and lawyer-free.</p>
+                    <p class="hero-note">Be the first to try it. No spam. No commitment.</p>
+                    <div class="email-form">
+                        <input type="email" id="hero-email" placeholder="Email Address" class="email-input">
+                        <button id="hero-submit" class="cta-button">Join the Waitlist</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorative Circle -->
+        <div class="decorative-circle">
+            <img src="https://www.figma.com/api/mcp/asset/77cf0a32-29c4-4836-8567-32c604c2e88b" alt="">
+        </div>
+
+        <!-- What is a Provisional Patent Section -->
+        <section class="info-section">
+            <div class="info-card">
+                <h2 class="section-title">What is a Provisional Patent?</h2>
+                <div class="section-content">
+                    <p>A provisional patent is an inexpensive (just $65) way to <span class="highlight">protect your idea without needing a lawyer</span>. It gives your invention 1 full year of protection, giving you time to build, fundraise, and test before filing a full patent.</p>
+                    <p>You can even monetize your provisional patent by licensing it to other companies! It's an unknown but extremely powerful tool for entrepreneurs.</p>
+                </div>
+                <button class="secondary-button">
+                    <span>Learn More</span>
+                    <img src="https://www.figma.com/api/mcp/asset/4bee7c66-843c-4060-b90d-cbe565f772b5" alt="Arrow" class="arrow-icon">
+                </button>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="section-header">
+                <h2 class="section-title-main">How It Works</h2>
+                <p class="section-subtitle">Simple steps to patent protection</p>
+            </div>
+
+            <div class="steps-container">
+                <!-- Step 1 -->
+                <div class="step step-1">
+                    <div class="step-content-left">
+                        <div class="step-header">
+                            <div class="number-circle">1</div>
+                            <div class="step-info">
+                                <div class="step-title-row">
+                                    <h3>Share your idea</h3>
+                                    <img src="https://www.figma.com/api/mcp/asset/5b5eaa43-bc36-4abf-971e-895e2c6846ec" alt="Upload Icon" class="step-icon">
+                                </div>
+                                <p class="step-description">Share your invention details, sketches, and ideas through our secure platform.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://www.figma.com/api/mcp/asset/4eae6533-958d-44e0-9474-260238a4d130" alt="Step 1 Screenshot">
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step step-2">
+                    <div class="step-content-left">
+                        <div class="connector-line line-down"></div>
+                        <div class="step-header">
+                            <div class="number-circle">2</div>
+                            <div class="step-info">
+                                <div class="step-title-row">
+                                    <h3>AI Analysis & Documentation</h3>
+                                    <img src="https://www.figma.com/api/mcp/asset/620c76bf-bb40-4ed4-aa9f-3699774e885c" alt="AI Icon" class="step-icon">
+                                </div>
+                                <p class="step-description">Our AI analyzes your invention and generates comprehensive patent documentation.</p>
+                            </div>
+                        </div>
+                        <div class="connector-line line-up"></div>
+                    </div>
+                    <div class="step-images-group">
+                        <img src="https://www.figma.com/api/mcp/asset/edc29dda-c3c3-41c3-9e91-50cca3dec012" alt="AI Screenshot 1" class="ai-image-1">
+                        <img src="https://www.figma.com/api/mcp/asset/85fc26a6-0ee7-45f0-8596-5a94bf7f9da5" alt="AI Screenshot 2" class="ai-image-2">
+                        <img src="https://www.figma.com/api/mcp/asset/23dea8e7-e24f-4929-af11-7e5a17e1930b" alt="AI Screenshot 3" class="ai-image-3">
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step step-3">
+                    <div class="step-content-left">
+                        <div class="connector-line line-down"></div>
+                        <div class="step-header">
+                            <div class="number-circle">3</div>
+                            <div class="step-info">
+                                <div class="step-title-row">
+                                    <h3>Receive Your Patent</h3>
+                                    <img src="https://www.figma.com/api/mcp/asset/c8d75f65-3cb8-4da7-bd70-b81fac9c2160" alt="Award Icon" class="step-icon">
+                                </div>
+                                <p class="step-description">Get your provisional patent in minutes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://www.figma.com/api/mcp/asset/4126fa04-08ae-45fd-859d-4e4c260b3de5" alt="Step 3 Screenshot">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="final-cta">
+            <h2 class="cta-title">Ready to Protect Your Invention?</h2>
+            <p class="cta-subtitle">Join thousands of inventors who trust AutoInvent for fast, reliable patent protection.</p>
+            <div class="email-form-center">
+                <input type="email" id="cta-email" placeholder="Email Address" class="email-input">
+                <button id="cta-submit" class="cta-button">Join the Waitlist</button>
+            </div>
+            <p class="cta-note">Free account • No credit card required</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <img src="https://www.figma.com/api/mcp/asset/add2a105-c477-4017-afdd-05b1e11441bd" alt="AutoInvent Logo">
+                    </div>
+                    <p class="footer-tagline">AI-Powered Patent Protection for Modern Inventors.</p>
+                    <p class="footer-copyright">© 2025 AutoInvent. All rights reserved.</p>
+                    <p class="footer-disclaimer">Disclaimer: AutoInvent is not a law firm and does not provide legal advice. Our tools help you draft and file your own patent applications, but they are not a substitute for advice from a licensed patent attorney. Use of this site does not create an attorney-client relationship. No outcome, including patent approval, is guaranteed.</p>
+                </div>
+                <div class="footer-links">
+                    <p>Privacy Policy</p>
+                    <p>Terms of Service</p>
+                    <p>Disclaimer</p>
+                </div>
+                <div class="footer-social">
+                    <img src="https://www.figma.com/api/mcp/asset/6e3522b0-b4bf-4dd8-aa56-ec08d7795599" alt="LinkedIn">
+                    <img src="https://www.figma.com/api/mcp/asset/a734217e-4604-487a-823c-f76eb3ccebbc" alt="X (Twitter)">
+                    <img src="https://www.figma.com/api/mcp/asset/10eaef10-85e4-40b3-bb32-dfc09248d623" alt="YouTube">
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
