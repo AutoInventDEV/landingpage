@@ -1,12 +1,12 @@
-// Firebase configuration
-// Copy this file to config.js and fill in your Firebase project details
-// Get these values from: Firebase Console > Project Settings > General > Your apps
+// Firebase configuration template
+// Copy this file to config.js and fill in your actual Firebase credentials
+// DO NOT commit config.js to git - it's in .gitignore
 
 export const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  authDomain: "YOUR_AUTH_DOMAIN",
   projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+  storageBucket: "YOUR_STORAGE_BUCKET",
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
   appId: "YOUR_APP_ID",
   measurementId: "YOUR_MEASUREMENT_ID"

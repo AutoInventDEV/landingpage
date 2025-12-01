@@ -1,17 +1,48 @@
 // Import Firebase modules
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs, limit } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-// Import Firebase configuration from config.js
+// Import Firebase configuration from config.js (not tracked in git)
 import { firebaseConfig } from './config.js';
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// Function to check if email already exists
+async function emailExists(email) {
+  try {
+    const q = query(collection(db, 'waitlist'), where('email', '==', email), limit(1));
+    const querySnapshot = await getDocs(q);
+
+    console.log('Checking email:', email);
+    console.log('Found', querySnapshot.size, 'matching documents');
+
+    if (!querySnapshot.empty) {
+      querySnapshot.forEach((doc) => {
+        console.log('Existing entry:', doc.id, doc.data());
+      });
+    }
+
+    return !querySnapshot.empty;
+  } catch (error) {
+    console.error('Error checking email: ', error);
+    console.error('Error details:', error.code, error.message);
+    return false;
+  }
+}
+
 // Function to save email to Firestore
 async function saveEmailToFirestore(email) {
   try {
+    // Check if email already exists
+    const exists = await emailExists(email);
+    if (exists) {
+      console.log('Email already on waitlist');
+      return { success: false, alreadyExists: true };
+    }
+
+    // Save new email
     const docRef = await addDoc(collection(db, 'waitlist'), {
       email: email,
       timestamp: serverTimestamp(),
@@ -33,12 +64,19 @@ function isValidEmail(email) {
 
 // Function to show message to user
 function showMessage(element, message, isSuccess) {
+  // Remove existing message if any
+  const existingMessage = element.parentElement.querySelector('.form-message');
+  if (existingMessage) {
+    existingMessage.remove();
+  }
+
   const messageDiv = document.createElement('div');
+  messageDiv.className = 'form-message';
   messageDiv.textContent = message;
   messageDiv.style.cssText = `
     margin-top: 10px;
-    padding: 10px;
-    border-radius: 4px;
+    padding: 12px;
+    border-radius: 8px;
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
     text-align: center;
@@ -47,13 +85,6 @@ function showMessage(element, message, isSuccess) {
     border: 1px solid ${isSuccess ? '#c3e6cb' : '#f5c6cb'};
   `;
 
-  // Remove any existing messages
-  const existingMessage = element.parentElement.querySelector('.message');
-  if (existingMessage) {
-    existingMessage.remove();
-  }
-
-  messageDiv.className = 'message';
   element.parentElement.appendChild(messageDiv);
 
   // Remove message after 5 seconds
@@ -84,7 +115,10 @@ async function handleEmailSubmit(emailInput, button) {
   const result = await saveEmailToFirestore(email);
 
   if (result.success) {
-    showMessage(button, 'Successfully joined the waitlist!', true);
+    showMessage(button, '✓ Successfully joined the waitlist!', true);
+    emailInput.value = ''; // Clear the input
+  } else if (result.alreadyExists) {
+    showMessage(button, '✓ Already on the list!', true);
     emailInput.value = ''; // Clear the input
   } else {
     showMessage(button, 'Something went wrong. Please try again.', false);
@@ -106,7 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
       handleEmailSubmit(heroEmailInput, heroButton);
     });
 
-    // Also submit on Enter key
     heroEmailInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') {
         handleEmailSubmit(heroEmailInput, heroButton);
@@ -123,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
       handleEmailSubmit(ctaEmailInput, ctaButton);
     });
 
-    // Also submit on Enter key
     ctaEmailInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') {
         handleEmailSubmit(ctaEmailInput, ctaButton);
@@ -132,11 +164,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Nav button - scroll to hero section
-  const navButton = document.querySelector('.top-nav .cta-button');
-  if (navButton) {
-    navButton.addEventListener('click', () => {
+  const navButtons = document.querySelectorAll('.nav-btn');
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
       heroEmailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      heroEmailInput.focus();
+      setTimeout(() => heroEmailInput.focus(), 500);
     });
-  }
+  });
 });
