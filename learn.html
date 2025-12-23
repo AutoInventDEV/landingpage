@@ -13,13 +13,12 @@
 <body class="learn-page">
     <nav class="top-nav">
         <div class="nav-container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
-            </div>
+            </a>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="index.html">For Entrepreneurs</a>
-                    <a href="#">For Lawyers</a>
+                    <a href="for-entrepreneurs.html">For Entrepreneurs</a>
                     <a class="active" href="learn.html">Learn</a>
                 </div>
                 <button class="btn-primary nav-btn">Join Waitlist</button>
@@ -155,5 +154,35 @@
             </div>
         </section>
     </main>
+
+    <!-- Waitlist Modal -->
+    <div class="waitlist-modal" id="waitlistModal">
+        <div class="waitlist-modal__content">
+            <button class="waitlist-modal__close" id="closeModal">&times;</button>
+            <div class="waitlist-modal__header">
+                <div class="waitlist-modal__icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="waitlist-modal__title">Join the Waitlist</h2>
+                <p class="waitlist-modal__subtitle">Be the first to try AutoInvent. No spam. No commitment.</p>
+            </div>
+            <div class="waitlist-modal__form">
+                <input
+                    type="email"
+                    id="modal-email"
+                    class="waitlist-modal__input"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                >
+                <button id="modal-submit" class="waitlist-modal__button">Join Waitlist</button>
+                <div id="modal-message"></div>
+                <p class="waitlist-modal__note">Free account • No credit card required</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
 </body>
 </html>

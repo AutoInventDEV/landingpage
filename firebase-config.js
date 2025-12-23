@@ -163,12 +163,107 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Nav button - scroll to hero section
+  // Modal functionality
+  const modal = document.getElementById('waitlistModal');
+  const closeModalBtn = document.getElementById('closeModal');
+  const modalEmailInput = document.getElementById('modal-email');
+  const modalSubmitBtn = document.getElementById('modal-submit');
+  const modalMessage = document.getElementById('modal-message');
+
+  // Open modal when nav button is clicked
   const navButtons = document.querySelectorAll('.nav-btn');
   navButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      heroEmailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => heroEmailInput.focus(), 500);
+      modal.classList.add('active');
+      setTimeout(() => modalEmailInput.focus(), 100);
     });
   });
+
+  // Close modal when close button is clicked
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+      modalEmailInput.value = '';
+      modalMessage.innerHTML = '';
+    });
+  }
+
+  // Close modal when clicking outside
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+      modalEmailInput.value = '';
+      modalMessage.innerHTML = '';
+    }
+  });
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      modal.classList.remove('active');
+      modalEmailInput.value = '';
+      modalMessage.innerHTML = '';
+    }
+  });
+
+  // Handle modal form submission
+  async function handleModalSubmit() {
+    const email = modalEmailInput.value.trim();
+
+    if (!email) {
+      showModalMessage('Please enter your email address', false);
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      showModalMessage('Please enter a valid email address', false);
+      return;
+    }
+
+    modalSubmitBtn.disabled = true;
+    modalSubmitBtn.textContent = 'Joining...';
+
+    const result = await saveEmailToFirestore(email);
+
+    if (result.success) {
+      showModalMessage('✓ Successfully joined the waitlist!', true);
+      modalEmailInput.value = '';
+      setTimeout(() => {
+        modal.classList.remove('active');
+        modalMessage.innerHTML = '';
+      }, 2000);
+    } else if (result.alreadyExists) {
+      showModalMessage('✓ You\'re already on the list!', true);
+      modalEmailInput.value = '';
+      setTimeout(() => {
+        modal.classList.remove('active');
+        modalMessage.innerHTML = '';
+      }, 2000);
+    } else {
+      showModalMessage('Something went wrong. Please try again.', false);
+    }
+
+    modalSubmitBtn.disabled = false;
+    modalSubmitBtn.textContent = 'Join Waitlist';
+  }
+
+  function showModalMessage(message, isSuccess) {
+    modalMessage.innerHTML = '';
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `waitlist-modal__message ${isSuccess ? 'waitlist-modal__message--success' : 'waitlist-modal__message--error'}`;
+    messageDiv.textContent = message;
+    modalMessage.appendChild(messageDiv);
+  }
+
+  if (modalSubmitBtn) {
+    modalSubmitBtn.addEventListener('click', handleModalSubmit);
+  }
+
+  if (modalEmailInput) {
+    modalEmailInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        handleModalSubmit();
+      }
+    });
+  }
 });

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Entrepreneurs - AutoInvent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="entrepreneurs-page">
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
+            </a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="for-entrepreneurs.html" class="active">For Entrepreneurs</a>
+                    <a href="learn.html">Learn</a>
+                </div>
+                <button class="btn-primary nav-btn">Join Waitlist</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="ent-hero">
+            <div class="ent-hero__container">
+                <p class="ent-hero__label">Built for</p>
+                <h1 class="ent-hero__title">Entrepreneurs</h1>
+                <p class="ent-hero__subtitle">Ideate & transform into<br>provisional patents in minutes</p>
+
+                <div class="ent-hero__flow">
+                    <div class="ent-hero__flow-text">Go from...</div>
+                    <div class="ent-hero__flow-cards">
+                        <div class="ent-hero__card">
+                            <svg class="ent-hero__card-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12V36M24 12C19.5817 12 16 15.5817 16 20C16 24.4183 19.5817 28 24 28C28.4183 28 32 24.4183 32 20C32 15.5817 28.4183 12 24 12Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="24" cy="34" r="2" fill="#ff6236"/>
+                            </svg>
+                            <span class="ent-hero__card-label">idea</span>
+                        </div>
+                        <span class="ent-hero__flow-arrow">to</span>
+                        <div class="ent-hero__card">
+                            <svg class="ent-hero__card-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 12H28L34 18V36C34 37.1046 33.1046 38 32 38H14C12.8954 38 12 37.1046 12 36V14C12 12.8954 12.8954 12 14 12Z" stroke="#1a1a1a" stroke-width="2"/>
+                                <path d="M28 12V18H34" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="18" y1="24" x2="28" y2="24" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="18" y1="28" x2="26" y2="28" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span class="ent-hero__card-label">patent</span>
+                        </div>
+                        <span class="ent-hero__flow-arrow">to</span>
+                        <div class="ent-hero__card">
+                            <svg class="ent-hero__card-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="16" width="24" height="20" rx="2" stroke="#31c8df" stroke-width="2"/>
+                                <rect x="16" y="20" width="16" height="2" fill="#31c8df"/>
+                                <rect x="16" y="26" width="12" height="2" fill="#31c8df"/>
+                                <path d="M20 12L24 16L28 12" stroke="#31c8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="ent-hero__card-label">product</span>
+                        </div>
+                    </div>
+                    <p class="ent-hero__flow-note">with AutoInvent...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="ent-features">
+            <div class="ent-features__container">
+                <p class="ent-features__label">Your complete toolkit</p>
+                <h2 class="ent-features__title">Features</h2>
+
+                <div class="ent-features__tabs">
+                    <button class="ent-features__tab active" data-tab="ideation">Ideation</button>
+                    <button class="ent-features__tab" data-tab="patent-filing">Patent Filing</button>
+                    <button class="ent-features__tab" data-tab="post-filing">Post Filing</button>
+                </div>
+
+                <div class="ent-features__content">
+                    <div class="ent-features__list" data-content="ideation">
+                        <button class="ent-feature-btn active">Abandoned Patent Explorer</button>
+                        <button class="ent-feature-btn">Idea Elevation</button>
+                    </div>
+                    <div class="ent-features__list" data-content="patent-filing" style="display: none;">
+                        <button class="ent-feature-btn">Patentability Check</button>
+                        <button class="ent-feature-btn">Instant Patent Drafting</button>
+                    </div>
+                    <div class="ent-features__list" data-content="post-filing" style="display: none;">
+                        <button class="ent-feature-btn">Manufacturer Matching</button>
+                    </div>
+                </div>
+
+                <!-- Feature Showcase Card -->
+                <div class="ent-feature-showcase">
+                    <div class="ent-feature-showcase__preview">
+                        <div class="ent-showcase__header">
+                            <h3>Abandoned Patent Explorer</h3>
+                            <span class="ent-showcase__status">Active</span>
+                        </div>
+                        <div class="ent-showcase__grid">
+                            <div class="ent-showcase__item">
+                                <div class="ent-showcase__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="12" cy="12" r="9" stroke="#ff6236" stroke-width="2"/>
+                                        <path d="M12 7V13L16 15" stroke="#ff6236" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Low Investment Required</h4>
+                                    <p>Start with minimal capital and build as you grow</p>
+                                </div>
+                            </div>
+                            <div class="ent-showcase__item">
+                                <div class="ent-showcase__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Approach Investors</h4>
+                                    <p>Use proven patent concepts to attract funding</p>
+                                </div>
+                            </div>
+                            <div class="ent-showcase__item">
+                                <div class="ent-showcase__icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#ff6236" stroke-width="2"/>
+                                        <path d="M9 9L15 15M15 9L9 15" stroke="#ff6236" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Patent Instantly</h4>
+                                    <p>File your patent in minutes, not months</p>
+                                </div>
+                            </div>
+                            <div class="ent-showcase__item ent-showcase__item--full">
+                                <h4>Matching Against Abandoned Patents</h4>
+                                <p>Discover abandoned patents to expand your portfolio. We check key details to align with your existing patents.</p>
+                            </div>
+                            <div class="ent-showcase__item ent-showcase__item--full">
+                                <h4>Automatic Portfolio Optimization</h4>
+                                <p>Get AI-powered suggestions to continuously expand your patent coverage.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ent-feature-showcase__info">
+                        <h3>Explore & Refile Abandoned Patents</h3>
+                        <p>Use AI to search abandoned patents, spot gaps and opportunities, and generate improved, refined patents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Every Stage Section -->
+        <section class="ent-stage">
+            <div class="ent-stage__container">
+                <p class="ent-stage__label">For entrepreneurs at</p>
+                <h2 class="ent-stage__title">Every Stage</h2>
+                <p class="ent-stage__subtitle">No need for prototype, lawyer, or<br>even an idea! We'll help every step<br>along the way.</p>
+
+                <div class="ent-stage__grid">
+                    <div class="ent-stage__card">
+                        <h3>First-time founder</h3>
+                        <p>Have a class project or rough idea you want to protect.</p>
+                    </div>
+                    <div class="ent-stage__card">
+                        <h3>Solo entrepreneur</h3>
+                        <p>Have a product, service, or business you're building and need to protect.</p>
+                    </div>
+                    <div class="ent-stage__card">
+                        <h3>Small business owner</h3>
+                        <p>Have a lean product line, formula, or process and want to beat competitors copying.</p>
+                    </div>
+                    <div class="ent-stage__card">
+                        <h3>Solo inventor</h3>
+                        <p>Have multiple inventions brewing or process you have been working on a year (but still).</p>
+                    </div>
+                    <div class="ent-stage__card">
+                        <h3>Corporation</h3>
+                        <p>Have a team building cool stuff and need a reliable IP protection before launch.</p>
+                    </div>
+                    <div class="ent-stage__card">
+                        <h3>Researcher/ Research Lab</h3>
+                        <p>Have something cutting-edge, or a strong research finding before sharing publicly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section class="ent-industries">
+            <div class="ent-industries__container">
+                <p class="ent-industries__label">Supporting</p>
+                <h2 class="ent-industries__title">All Industries</h2>
+
+                <div class="ent-industries__tags">
+                    <span class="ent-industry__tag ent-industry__tag--pink">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M6 6L10 10M10 6L6 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        Software & Apps
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--blue">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 5V9L10.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        AI & Machine Learning
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--red">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 3L8 13M8 13L12 9M8 13L4 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Medical Devices
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--teal">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="5" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M5 5V4C5 3.44772 5.44772 3 6 3H10C10.5523 3 11 3.44772 11 4V5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        Hardware & Electronics
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--orange">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6L8 2L12 6M4 6V13C4 13.5523 4.44772 14 5 14H11C11.5523 14 12 13.5523 12 13V6M4 6H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Industrial Equipment
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--teal">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 8C3 5.23858 5.23858 3 8 3C10.7614 3 13 5.23858 13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 10V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        Consumer Products
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--blue">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M8 9V11M6 11H10M7 11V13M9 11V13M6 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Robotics & Automation
+                    </span>
+                    <span class="ent-industry__tag ent-industry__tag--yellow">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 2L10 6L14 6.5L11 9.5L12 14L8 11.5L4 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Agriculture & Food Tech
+                    </span>
+                </div>
+
+                <p class="ent-industries__note">Coming soon: Biotech & Pharmaceuticals, Materials & Chemistry, Energy & Sustainability</p>
+            </div>
+        </section>
+
+        <!-- Handled With Care Section -->
+        <section class="ent-care">
+            <div class="ent-care__container">
+                <p class="ent-care__label">Your ideas,</p>
+                <h2 class="ent-care__title">Handled With Care</h2>
+
+                <div class="ent-care__grid">
+                    <div class="ent-care__card">
+                        <div class="ent-care__icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="12" y="18" width="24" height="20" rx="2" stroke="#31c8df" stroke-width="2"/>
+                                <rect x="18" y="18" width="4" height="6" fill="#31c8df"/>
+                                <rect x="26" y="18" width="4" height="6" fill="#31c8df"/>
+                                <path d="M18 18V14C18 10.6863 20.6863 8 24 8C27.3137 8 30 10.6863 30 14V18" stroke="#31c8df" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>Privacy first</h3>
+                        <p>Your ideas stay private. We never share without permission, and you can delete anytime.</p>
+                    </div>
+                    <div class="ent-care__card">
+                        <div class="ent-care__icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 8L28 16L36 17L30 23L32 32L24 27L16 32L18 23L12 17L20 16L24 8Z" stroke="#31c8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="24" cy="24" r="16" stroke="#31c8df" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>You're in control</h3>
+                        <p>You decide when to draft and when to file. Nothing happens without your consent.</p>
+                    </div>
+                    <div class="ent-care__card">
+                        <div class="ent-care__icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 12V24L30 30" stroke="#31c8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M24 12L20 8M24 12L28 8" stroke="#31c8df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="16" y="30" width="16" height="10" rx="1" stroke="#31c8df" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>Lawyer-ready export</h3>
+                        <p>Working with an attorney later? Export your draft to save them time and money.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="final-cta">
+            <h2>Ready to Protect Your Invention?</h2>
+            <p class="cta-subtitle">Join thousands of inventors who trust AutoInvent for fast, reliable patent protection.</p>
+            <div class="email-form-center">
+                <input type="email" id="cta-email" placeholder="Email Address" class="email-input">
+                <button id="cta-submit" class="btn-primary">Join the Waitlist</button>
+            </div>
+            <p class="cta-note">Free account • No credit card required</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
+                </div>
+                <p class="footer-tagline">AI-Powered Patent Protection for Modern Inventors.</p>
+                <p class="footer-copyright">© 2025 AutoInvent. All rights reserved.</p>
+                <p class="footer-disclaimer">Disclaimer: AutoInvent is not a law firm and does not provide legal advice. Our tools help you draft and file your own patent applications, but they are not a substitute for advice from a licensed patent attorney. Use of this site does not create an attorney-client relationship. No outcome, including patent approval, is guaranteed.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Waitlist Modal -->
+    <div class="waitlist-modal" id="waitlistModal">
+        <div class="waitlist-modal__content">
+            <button class="waitlist-modal__close" id="closeModal">&times;</button>
+            <div class="waitlist-modal__header">
+                <div class="waitlist-modal__icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="waitlist-modal__title">Join the Waitlist</h2>
+                <p class="waitlist-modal__subtitle">Be the first to try AutoInvent. No spam. No commitment.</p>
+            </div>
+            <div class="waitlist-modal__form">
+                <input
+                    type="email"
+                    id="modal-email"
+                    class="waitlist-modal__input"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                >
+                <button id="modal-submit" class="waitlist-modal__button">Join Waitlist</button>
+                <div id="modal-message"></div>
+                <p class="waitlist-modal__note">Free account • No credit card required</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase-config.js" type="module"></script>
+    <script>
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.ent-features__tab');
+        const contents = document.querySelectorAll('.ent-features__list');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Update content
+                contents.forEach(content => {
+                    if (content.dataset.content === targetTab) {
+                        content.style.display = 'flex';
+                    } else {
+                        content.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
