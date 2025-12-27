@@ -100,59 +100,64 @@
                 <!-- Feature Showcase Card -->
                 <div class="ent-feature-showcase">
                     <div class="ent-feature-showcase__preview">
-                        <div class="ent-showcase__header">
-                            <h3>Abandoned Patent Explorer</h3>
-                            <span class="ent-showcase__status">Active</span>
+                        <!-- Video placeholders for each feature -->
+                        <div class="feature-video" id="video-abandoned-patent" style="display: block;">
+                            <video width="100%" height="auto" controls>
+                                <source src="assets/videos/abandoned-patent-explorer.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p class="video-placeholder-text">Placeholder: Abandoned Patent Explorer Demo</p>
                         </div>
-                        <div class="ent-showcase__grid">
-                            <div class="ent-showcase__item">
-                                <div class="ent-showcase__icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <circle cx="12" cy="12" r="9" stroke="#ff6236" stroke-width="2"/>
-                                        <path d="M12 7V13L16 15" stroke="#ff6236" stroke-width="2" stroke-linecap="round"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4>Low Investment Required</h4>
-                                    <p>Start with minimal capital and build as you grow</p>
-                                </div>
-                            </div>
-                            <div class="ent-showcase__item">
-                                <div class="ent-showcase__icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4>Approach Investors</h4>
-                                    <p>Use proven patent concepts to attract funding</p>
-                                </div>
-                            </div>
-                            <div class="ent-showcase__item">
-                                <div class="ent-showcase__icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#ff6236" stroke-width="2"/>
-                                        <path d="M9 9L15 15M15 9L9 15" stroke="#ff6236" stroke-width="2" stroke-linecap="round"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4>Patent Instantly</h4>
-                                    <p>File your patent in minutes, not months</p>
-                                </div>
-                            </div>
-                            <div class="ent-showcase__item ent-showcase__item--full">
-                                <h4>Matching Against Abandoned Patents</h4>
-                                <p>Discover abandoned patents to expand your portfolio. We check key details to align with your existing patents.</p>
-                            </div>
-                            <div class="ent-showcase__item ent-showcase__item--full">
-                                <h4>Automatic Portfolio Optimization</h4>
-                                <p>Get AI-powered suggestions to continuously expand your patent coverage.</p>
-                            </div>
+                        <div class="feature-video" id="video-idea-elevation" style="display: none;">
+                            <video width="100%" height="auto" controls>
+                                <source src="assets/videos/idea-elevation.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p class="video-placeholder-text">Placeholder: Idea Elevation Demo</p>
+                        </div>
+                        <div class="feature-video" id="video-patentability" style="display: none;">
+                            <video width="100%" height="auto" controls>
+                                <source src="assets/videos/patentability-check.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p class="video-placeholder-text">Placeholder: Patentability Check Demo</p>
+                        </div>
+                        <div class="feature-video" id="video-instant-patent" style="display: none;">
+                            <video width="100%" height="auto" controls>
+                                <source src="assets/videos/instant-patent-drafting.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p class="video-placeholder-text">Placeholder: Instant Patent Drafting Demo</p>
+                        </div>
+                        <div class="feature-video" id="video-manufacturer" style="display: none;">
+                            <video width="100%" height="auto" controls>
+                                <source src="assets/videos/manufacturer-matching.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p class="video-placeholder-text">Placeholder: Manufacturer Matching Demo</p>
                         </div>
                     </div>
                     <div class="ent-feature-showcase__info">
-                        <h3>Explore & Refile Abandoned Patents</h3>
-                        <p>Use AI to search abandoned patents, spot gaps and opportunities, and generate improved, refined patents.</p>
+                        <div id="info-abandoned-patent" class="feature-info" style="display: block;">
+                            <h3>Explore & Refile Abandoned Patents</h3>
+                            <p>Use AI to search abandoned patents, spot gaps and opportunities, and generate improved, refined patents.</p>
+                        </div>
+                        <div id="info-idea-elevation" class="feature-info" style="display: none;">
+                            <h3>Idea Elevation</h3>
+                            <p>Transform your rough ideas into detailed concepts ready for patent filing with AI-powered guidance.</p>
+                        </div>
+                        <div id="info-patentability" class="feature-info" style="display: none;">
+                            <h3>Patentability Check</h3>
+                            <p>Instantly check if your idea is patentable and get insights on prior art and potential conflicts.</p>
+                        </div>
+                        <div id="info-instant-patent" class="feature-info" style="display: none;">
+                            <h3>Instant Patent Drafting</h3>
+                            <p>Generate professional provisional patent applications in minutes with our AI-powered drafting tool.</p>
+                        </div>
+                        <div id="info-manufacturer" class="feature-info" style="display: none;">
+                            <h3>Manufacturer Matching</h3>
+                            <p>Connect with vetted manufacturers who can bring your patented invention to life.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -166,29 +171,66 @@
                 <p class="ent-stage__subtitle">No need for prototype, lawyer, or<br>even an idea! We'll help every step<br>along the way.</p>
 
                 <div class="ent-stage__grid">
-                    <div class="ent-stage__card">
+                    <div class="ent-stage__card ent-stage__card--cyan">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="45" r="15" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <path d="M60 60V90" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                            </svg>
+                        </div>
                         <h3>First-time founder</h3>
                         <p>Have a class project or rough idea you want to protect.</p>
                     </div>
-                    <div class="ent-stage__card">
+                    <div class="ent-stage__card ent-stage__card--pink ent-stage__card--large">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="40" y="50" width="60" height="70" rx="8" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <rect x="50" y="60" width="40" height="3" fill="currentColor" opacity="0.3"/>
+                                <rect x="50" y="70" width="30" height="3" fill="currentColor" opacity="0.3"/>
+                            </svg>
+                        </div>
                         <h3>Solo entrepreneur</h3>
-                        <p>Have a product, service, or business you're building and need to protect.</p>
+                        <p>Have a product, service, or business method you're testing and need to secure.</p>
                     </div>
-                    <div class="ent-stage__card">
-                        <h3>Small business owner</h3>
-                        <p>Have a lean product line, formula, or process and want to beat competitors copying.</p>
-                    </div>
-                    <div class="ent-stage__card">
+                    <div class="ent-stage__card ent-stage__card--cyan">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="30" y="40" width="60" height="50" rx="5" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <path d="M45 55H75M45 65H70" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                            </svg>
+                        </div>
                         <h3>Solo inventor</h3>
-                        <p>Have multiple inventions brewing or process you have been working on a year (but still).</p>
+                        <p>Have hardware, a gadget, or process you've been refining in your spare time.</p>
                     </div>
-                    <div class="ent-stage__card">
+                    <div class="ent-stage__card ent-stage__card--pink">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="30" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <path d="M60 40V60L70 70" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                            </svg>
+                        </div>
+                        <h3>Small business owner</h3>
+                        <p>Have a new product line, formula, or method you don't want competitors copying.</p>
+                    </div>
+                    <div class="ent-stage__card ent-stage__card--beige">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="35" y="45" width="50" height="45" rx="3" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <path d="M45 55H75M45 65H75M45 75H70" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                            </svg>
+                        </div>
                         <h3>Corporation</h3>
-                        <p>Have a team building cool stuff and need a reliable IP protection before launch.</p>
+                        <p>Have an innovation or process your team developed that needs protection before launch.</p>
                     </div>
-                    <div class="ent-stage__card">
+                    <div class="ent-stage__card ent-stage__card--pink">
+                        <div class="ent-stage__card-bg-icon">
+                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="55" cy="55" r="25" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                                <path d="M75 75L90 90" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                            </svg>
+                        </div>
                         <h3>Researcher/ Research Lab</h3>
-                        <p>Have something cutting-edge, or a strong research finding before sharing publicly.</p>
+                        <p>Have a discovery, device, or method you need to protect before sharing publicly.</p>
                     </div>
                 </div>
             </div>
@@ -386,6 +428,44 @@
                         content.style.display = 'none';
                     }
                 });
+            });
+        });
+
+        // Feature button switching for videos
+        const featureButtons = document.querySelectorAll('.ent-feature-btn');
+        const featureVideos = document.querySelectorAll('.feature-video');
+        const featureInfos = document.querySelectorAll('.feature-info');
+
+        // Map feature buttons to their video/info IDs
+        const featureMap = {
+            'Abandoned Patent Explorer': 'abandoned-patent',
+            'Idea Elevation': 'idea-elevation',
+            'Patentability Check': 'patentability',
+            'Instant Patent Drafting': 'instant-patent',
+            'Manufacturer Matching': 'manufacturer'
+        };
+
+        featureButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const featureName = button.textContent.trim();
+                const featureId = featureMap[featureName];
+
+                if (featureId) {
+                    // Update active button
+                    featureButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Hide all videos and infos
+                    featureVideos.forEach(video => video.style.display = 'none');
+                    featureInfos.forEach(info => info.style.display = 'none');
+
+                    // Show selected video and info
+                    const selectedVideo = document.getElementById(`video-${featureId}`);
+                    const selectedInfo = document.getElementById(`info-${featureId}`);
+
+                    if (selectedVideo) selectedVideo.style.display = 'block';
+                    if (selectedInfo) selectedInfo.style.display = 'block';
+                }
             });
         });
     </script>

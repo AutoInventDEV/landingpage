@@ -9,6 +9,33 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="firebase-config.js"></script>
+    <script>
+        // Scroll-based carousel effect for steps with reverse animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = document.querySelectorAll('.step-v2');
+
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Scrolling down - add visible class
+                        entry.target.classList.add('step-visible');
+                    } else {
+                        // Scrolling up - remove visible class to trigger reverse animation
+                        entry.target.classList.remove('step-visible');
+                    }
+                });
+            }, observerOptions);
+
+            steps.forEach(step => {
+                observer.observe(step);
+            });
+        });
+    </script>
 </head>
 <body>
     <!-- Top Navigation -->
@@ -30,170 +57,123 @@
     <!-- Main Content -->
     <main>
         <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="hero-illustration">
-                <img class="lightbulb" src="assets/lightbulb 1.svg" alt="Lightbulb">
-                <div class="file-icon">
-                    <img src="assets/Group.svg" alt="File">
+        <section class="hero-section-v2">
+            <div class="hero-bg-blob hero-bg-blob--pink"></div>
+            <div class="hero-bg-blob hero-bg-blob--blue"></div>
+            <div class="hero-content-v2">
+                <h1>Protect your idea<br>in minutes</h1>
+                <p class="hero-subtitle-v2">AutoInvent turns your ideas into provisional patents</p>
+                <div class="hero-badges">
+                    <span class="hero-badge">Fast</span>
+                    <span class="hero-badge">Easy</span>
+                    <span class="hero-badge">Lawyer-free</span>
                 </div>
-            </div>
-            <div class="hero-content">
-                <h1>Protect your idea in minutes.</h1>
-                <div class="hero-text">
-                    <p class="subtitle">AutoInvent turns your ideas into ready-to-file provisional patents — fast, easy, and lawyer-free.</p>
-                    <p class="note">Be the first to try it. No spam. No commitment.</p>
-                    <div class="email-form">
-                        <input type="email" id="hero-email" placeholder="Email Address" class="email-input">
-                        <button id="hero-submit" class="btn-primary">Join the Waitlist</button>
-                    </div>
+                <div class="hero-email-form">
+                    <input type="email" id="hero-email" placeholder="Email Address" class="hero-email-input">
+                    <button id="hero-submit" class="btn-primary hero-submit-btn">Join Waitlist</button>
                 </div>
+                <p class="hero-note">Be the first to try it. No spam. No commitments.</p>
             </div>
         </section>
 
         <!-- Info Card Section -->
-        <section class="info-section">
-            <div class="info-card">
-                <h2>What is a Provisional Patent?</h2>
-                <div class="info-content">
-                    <p>A provisional patent is an inexpensive (just $65) way to <span class="highlight">protect your idea without needing a lawyer</span>. It gives your invention 1 full year of protection, giving you time to build, fundraise, and test before filing a full patent.</p>
-                    <p>You can even monetize your provisional patent by licensing it to other companies! It's an unknown but extremely powerful tool for entrepreneurs.</p>
-                </div>
-                <button class="btn-secondary">
+        <section class="info-section-v2">
+            <div class="info-card-v2">
+                <p class="info-label">An unknown but powerful tool</p>
+                <h2>What is a provisional patent?</h2>
+                <p class="info-description">A provisional patent is an inexpensive way ($65) to give your invention 1 full year of protection, giving you time to build, fundraise, and test before filing a full patent.</p>
+                <button class="btn-learn-more">
                     <span>Learn More</span>
                     <svg class="arrow-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <path d="M7 10h6M10 7l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
             </div>
         </section>
 
         <!-- How It Works Section -->
-        <section class="how-it-works">
-            <div class="section-header">
-                <h2>How It Works</h2>
-                <p class="section-subtitle">Simple steps to patent protection</p>
+        <section class="how-it-works-v2">
+            <div class="section-header-v2">
+                <p class="section-label">Simple steps to patent protection</p>
+                <h2>How AutoInvent works</h2>
             </div>
 
-            <div class="steps-container">
+            <div class="steps-container-v2">
                 <!-- Step 1 -->
-                <div class="step step-1">
-                    <div class="step-content">
-                        <div class="step-header">
-                            <div class="number-circle">1</div>
-                            <div class="step-info">
-                                <div class="step-title">
-                                    <h3>Share your idea</h3>
-                                    <svg class="icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M21 28V14M21 14L15 20M21 14L27 20M36 21C36 29.2843 29.2843 36 21 36C12.7157 36 6 29.2843 6 21C6 12.7157 12.7157 6 21 6C29.2843 6 36 12.7157 36 21Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <p>Share your invention details, sketches, and ideas through our secure platform.</p>
-                            </div>
-                        </div>
+                <div class="step-v2">
+                    <div class="step-text-v2">
+                        <div class="step-number-v2">1</div>
+                        <h3>Share your idea</h3>
+                        <p>Share your invention details, sketches, and ideas through our secure platform.</p>
                     </div>
-                    <div class="step-image">
-                        <img src="assets/step1.png" alt="Step 1">
+                    <div class="step-preview-v2">
+                        <img src="assets/step1.png" alt="Share your idea interface">
                     </div>
                 </div>
 
                 <!-- Step 2 -->
-                <div class="step step-2">
-                    <div class="step-2-left">
-                        <div class="step-bar"></div>
-                        <div class="step-content">
-                            <div class="step-header">
-                                <div class="number-circle">2</div>
-                                <div class="step-info">
-                                    <div class="step-title">
-                                        <h3>AI Analysis & Documentation</h3>
-                                        <svg class="icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M29 15L19 25L13 19M21 37C11.6112 37 4 29.3888 4 20C4 10.6112 11.6112 3 21 3C30.3888 3 38 10.6112 38 20C38 29.3888 30.3888 37 21 37Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
-                                    </div>
-                                    <p>Our AI analyzes your invention and generates comprehensive patent documentation.</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="step-v2">
+                    <div class="step-text-v2">
+                        <div class="step-number-v2">2</div>
+                        <h3>AI analyzes & generates</h3>
+                        <p>Our AI analyzes your invention and generates the patent documentation.</p>
                     </div>
-                    <div class="step-2-images">
-                        <img src="assets/ai-patent-editor.png" alt="AI Patent Editor" class="ai-editor">
-                        <div>
-                            <img src="assets/patent-drawing-1.jpg" alt="Patent Drawing 1" class="patent-img-1">
-                            <img src="assets/patent-drawing-2.jpg" alt="Patent Drawing 2" class="patent-img-2">
-                        </div>
+                    <div class="step-preview-v2">
+                        <img src="assets/ai-patent-editor.png" alt="AI patent editor interface">
                     </div>
                 </div>
 
                 <!-- Step 3 -->
-                <div class="step step-3">
-                    <div class="step-content">
-                        <div class="step-header">
-                            <div class="number-circle">3</div>
-                            <div class="step-info">
-                                <div class="step-title">
-                                    <h3>Receive Your Patent</h3>
-                                    <svg class="icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M21 6L25 15L35 16.5L28 23.5L30 34L21 29L12 34L14 23.5L7 16.5L17 15L21 6Z" stroke="#ff6236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                                <p>Get your provisional patent in minutes.</p>
-                            </div>
-                        </div>
+                <div class="step-v2">
+                    <div class="step-text-v2">
+                        <div class="step-number-v2">3</div>
+                        <h3>Receive your patent</h3>
+                        <p>Get your provisional patent ready-to-file to the USPTO in minutes.</p>
                     </div>
-                    <div class="step-image">
-                        <img src="assets/step3.png" alt="Step 3">
+                    <div class="step-preview-v2">
+                        <img src="assets/step3.png" alt="Final patent document">
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Final CTA Section -->
-        <section class="final-cta">
-            <h2>Ready to Protect Your Invention?</h2>
-            <p class="cta-subtitle">Join thousands of inventors who trust AutoInvent for fast, reliable patent protection.</p>
-            <div class="email-form-center">
-                <input type="email" id="cta-email" placeholder="Email Address" class="email-input">
-                <button id="cta-submit" class="btn-primary">Join the Waitlist</button>
+        <section class="final-cta-v2">
+            <h2>Ready to protect your invention?</h2>
+            <p class="cta-subtitle-v2">Join thousands of inventors who trust AutoInvent<br>for fast, reliable patent protection.</p>
+            <div class="cta-email-form">
+                <input type="email" id="cta-email" placeholder="Email Address" class="cta-email-input">
+                <button id="cta-submit" class="btn-primary cta-submit-btn">Join Waitlist</button>
             </div>
-            <p class="cta-note">Free account • No credit card required</p>
+            <p class="cta-note-v2">Be the first to try it. No spam. No commitments.</p>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-left">
-                <div class="footer-logo">
-                    <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
-                </div>
-                <p class="footer-tagline">AI-Powered Patent Protection for Modern Inventors.</p>
-                <p class="footer-copyright">© 2025 AutoInvent. All rights reserved.</p>
-                <p class="footer-disclaimer">Disclaimer: AutoInvent is not a law firm and does not provide legal advice. Our tools help you draft and file your own patent applications, but they are not a substitute for advice from a licensed patent attorney. Use of this site does not create an attorney-client relationship. No outcome, including patent approval, is guaranteed.</p>
-            </div>
-            <div class="footer-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Disclaimer</a>
-            </div>
-            <div class="footer-social">
-                <a href="#" aria-label="LinkedIn">
-                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24 0H4C1.79086 0 0 1.79086 0 4V24C0 26.2091 1.79086 28 4 28H24C26.2091 28 28 26.2091 28 24V4C28 1.79086 26.2091 0 24 0Z" fill="#7A7A7A"/>
-                        <path d="M8.5 10.5H5V23H8.5V10.5ZM6.75 9C7.85 9 8.75 8.1 8.75 7C8.75 5.9 7.85 5 6.75 5C5.65 5 4.75 5.9 4.75 7C4.75 8.1 5.65 9 6.75 9ZM23 23H19.5V16.9C19.5 15.55 19.47 13.8 17.62 13.8C15.74 13.8 15.45 15.3 15.45 16.8V23H11.95V10.5H15.3V12.05H15.35C15.8 11.2 16.95 10.3 18.65 10.3C22.2 10.3 23 12.65 23 15.65V23Z" fill="white"/>
-                    </svg>
-                </a>
-                <a href="#" aria-label="X (Twitter)">
-                    <svg width="56" height="28" viewBox="0 0 56 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M32.5 5.5L24.5 17.5L17 5.5H12L21.5 21L12.5 22.5H32.5L23.5 21L33 5.5H32.5Z" fill="#7A7A7A"/>
-                    </svg>
-                </a>
-                <a href="#" aria-label="YouTube">
-                    <svg width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M39.2 4.38C38.72 2.52 37.26 1.06 35.4 0.58C32.3 0 20 0 20 0C20 0 7.7 0 4.6 0.58C2.74 1.06 1.28 2.52 0.8 4.38C0.22 7.48 0.22 14 0.22 14C0.22 14 0.22 20.52 0.8 23.62C1.28 25.48 2.74 26.94 4.6 27.42C7.7 28 20 28 20 28C20 28 32.3 28 35.4 27.42C37.26 26.94 38.72 25.48 39.2 23.62C39.78 20.52 39.78 14 39.78 14C39.78 14 39.78 7.48 39.2 4.38ZM16 20V8L26.5 14L16 20Z" fill="#7A7A7A"/>
-                    </svg>
-                </a>
-            </div>
+    <footer class="footer-v2">
+        <div class="footer-logo-v2">
+            <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
         </div>
+        <div class="footer-social-v2">
+            <a href="#" aria-label="LinkedIn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" fill="#9b9b9b"/>
+                </svg>
+            </a>
+            <a href="#" aria-label="X (Twitter)">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#9b9b9b"/>
+                </svg>
+            </a>
+            <a href="#" aria-label="YouTube">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#9b9b9b"/>
+                </svg>
+            </a>
+        </div>
+        <p class="footer-tagline-v2">AI-Powered Patent Protection for Modern Inventors.</p>
+        <p class="footer-copyright-v2">© 2025 AutoInvent. All rights reserved.</p>
     </footer>
 </body>
 </html>
