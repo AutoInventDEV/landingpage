@@ -1716,7 +1716,7 @@ body.learn-article-page {
 
 .ent-hero {
     background: linear-gradient(323deg, #DAF5F9 27%, #FFF7F5 51%, #FFE3DC 81%, #FFD0C3 91%, #FFD0C3 100%);
-    padding: 80px 40px 120px;
+    padding: 80px 40px 200px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -1729,7 +1729,7 @@ body.learn-article-page {
     left: 0;
     width: 100%;
     height: 128px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(253.90, 253.90, 253.90, 0.60) 18%, #F9F9F9 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
 }
 
@@ -1767,55 +1767,70 @@ body.learn-article-page {
 }
 
 .ent-hero__flow {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 30px;
+    position: relative;
     max-width: 1000px;
     margin: 0 auto;
-    padding: 40px 0;
-    min-height: 300px;
+    padding: 60px 0;
 }
 
-.ent-hero__flow-column {
+.ent-hero__flow-main {
     display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.ent-hero__flow-column--start {
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-
-.ent-hero__flow-column--middle {
+    justify-content: center;
     align-items: center;
-    justify-content: center;
-    padding-top: 20px;
+    gap: 72px;
 }
 
-.ent-hero__flow-column--end {
-    align-items: flex-end;
-    justify-content: center;
+/* Entrance Animation Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .ent-hero__flow-text {
+    position: absolute;
+    top: 20px;
+    left: 0;
     font-size: 32px;
     font-weight: 500;
     color: #1A1A1A;
     font-family: 'DM Sans', sans-serif;
     word-wrap: break-word;
-    margin-bottom: 15px;
-    text-align: left;
+    animation: fadeInUp 0.8s ease-out forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
 }
 
 .ent-hero__card {
     position: relative;
-    width: 120px;
-    height: 120px;
+    width: 150px;
+    height: 150px;
     display: flex;
     justify-content: center;
     align-items: center;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.ent-hero__card:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.ent-hero__card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.ent-hero__card:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.ent-hero__card:last-of-type {
+    margin-left: 0;
 }
 
 .ent-hero__card-icon {
@@ -1823,10 +1838,10 @@ body.learn-article-page {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 180px;
-    height: 180px;
+    width: 200px;
+    height: 200px;
     object-fit: contain;
-    opacity: 1;
+    opacity: 0.85;
     z-index: 0;
 }
 
@@ -1846,16 +1861,30 @@ body.learn-article-page {
     color: rgba(26, 26, 26, 0.80);
     font-family: 'DM Sans', sans-serif;
     word-wrap: break-word;
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.ent-hero__flow-arrow:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.ent-hero__flow-arrow:nth-child(4) {
+    animation-delay: 0.7s;
 }
 
 .ent-hero__flow-note {
+    position: absolute;
+    bottom: 20px;
+    right: 0;
     font-size: 32px;
     font-weight: 500;
     color: #1A1A1A;
     font-family: 'DM Sans', sans-serif;
     word-wrap: break-word;
-    margin-top: 15px;
-    text-align: right;
+    animation: fadeInUp 0.8s ease-out forwards;
+    animation-delay: 1s;
+    opacity: 0;
 }
 
 /* Features Section */
