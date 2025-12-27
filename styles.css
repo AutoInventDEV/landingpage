@@ -3064,7 +3064,7 @@ body.learn-article-page {
 /* Info Section V2 */
 .info-section-v2 {
     padding: 80px 40px;
-    background: #fafafa;
+    background: #ffffff;
 }
 
 .info-card-v2 {
@@ -3285,41 +3285,52 @@ body.learn-article-page {
 /* Final CTA V2 */
 .final-cta-v2 {
     padding: 100px 40px;
-    background: #fafafa;
+    background: #ffffff;
     text-align: center;
 }
 
 .final-cta-v2 h2 {
     font-size: 40px;
-    font-weight: 700;
-    color: var(--text-primary);
+    font-weight: 600;
+    color: #1A1A1A;
+    font-family: 'DM Sans', sans-serif;
+    word-wrap: break-word;
     margin-bottom: 16px;
 }
 
 .cta-subtitle-v2 {
-    font-size: 16px;
-    color: #6b6b6b;
-    line-height: 1.6;
+    font-size: 20px;
+    color: #4A4A4A;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    word-wrap: break-word;
     margin-bottom: 40px;
 }
 
 .cta-email-form {
     display: flex;
-    gap: 12px;
-    max-width: 500px;
-    margin: 0 auto 16px;
+    gap: 0;
+    max-width: 616px;
+    margin: 0 auto 12px;
+    padding: 12px 24px;
+    background: rgba(32.47, 32.47, 32.47, 0.12);
+    border-radius: 100px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.25);
+    align-items: center;
+    justify-content: space-between;
 }
 
 .cta-email-input {
     flex: 1;
-    padding: 14px 24px;
-    border: 1px solid #e0e0e0;
-    border-radius: 100px;
+    padding: 0;
+    border: none;
+    background: transparent;
     font-size: 20px;
     font-family: 'DM Sans', sans-serif;
     font-weight: 400;
-    background: white;
     word-wrap: break-word;
+    outline: none;
 }
 
 .cta-email-input::placeholder {
@@ -3327,24 +3338,29 @@ body.learn-article-page {
 }
 
 .cta-submit-btn {
-    padding: 14px 32px !important;
+    padding: 14px 18px !important;
     white-space: nowrap;
     font-size: 20px !important;
     font-family: 'DM Sans', sans-serif !important;
     font-weight: 500 !important;
     color: #F9FAFB !important;
     word-wrap: break-word;
+    background: #FF6236 !important;
+    border-radius: 100px !important;
 }
 
 .cta-note-v2 {
-    font-size: 13px;
-    color: #9b9b9b;
+    font-size: 14px;
+    color: #8A8A8A;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    word-wrap: break-word;
 }
 
 /* Footer V2 */
 .footer-v2 {
     padding: 60px 40px 40px;
-    background: white;
+    background: #F9FAFB;
     text-align: center;
     border-top: 1px solid #f0f0f0;
 }
@@ -3647,7 +3663,15 @@ body.learn-article-page {
     }
 
     .cta-email-form {
+        max-width: 90%;
         flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .cta-email-input {
+        padding: 12px 0;
+        text-align: center;
     }
 
     .info-card-v2 {
