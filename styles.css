@@ -2034,7 +2034,8 @@ body.learn-article-page {
     width: 732px;
     height: 474px;
     border-radius: 12px;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f9f9f9;
 }
 
 .ent-showcase__header {
@@ -2148,6 +2149,29 @@ body.learn-article-page {
     font-weight: 500;
     color: var(--learn-muted);
     padding: 12px;
+}
+
+.feature-video--empty {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-video__coming-soon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.feature-video__coming-soon p {
+    font-size: 32px;
+    font-weight: 500;
+    color: rgba(26, 26, 26, 0.40);
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+}
     background: #f9f9f9;
     border-radius: 8px;
     border: 2px dashed #e0e0e0;
