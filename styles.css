@@ -2320,7 +2320,8 @@ body.learn-article-page {
     font-family: 'DM Sans', sans-serif;
     outline: 3px solid;
     outline-offset: -3px;
-    transition: transform 0.2s ease;
+    transition: all 0.2s ease;
+    cursor: pointer;
 }
 
 .ent-industry__tag svg {
@@ -2338,10 +2339,52 @@ body.learn-article-page {
     outline-color: rgba(255, 98, 54, 0.20);
 }
 
+.ent-industry__tag--orange.active {
+    background: #FF6236;
+    color: white;
+    outline-color: #FF6236;
+}
+
 .ent-industry__tag--cyan {
     background: #F5F7FE;
     color: #31C8DF;
     outline-color: rgba(49, 200, 223, 0.20);
+}
+
+.ent-industry__tag--cyan.active {
+    background: #31C8DF;
+    color: white;
+    outline-color: #31C8DF;
+}
+
+.ent-industries__description {
+    margin-top: 40px;
+    margin-bottom: 24px;
+    min-height: 80px;
+}
+
+.industry-description {
+    animation: fadeIn 0.3s ease-in;
+}
+
+.industry-description p {
+    font-size: 24px;
+    font-weight: 400;
+    color: rgba(26, 26, 26, 0.80);
+    font-family: 'DM Sans', sans-serif;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 .ent-industries__note {
