@@ -4179,6 +4179,15 @@ body.learn-article-page {
     margin-top: 32px;
 }
 
+.legal-container h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif;
+}
+
 .legal-container p {
     font-size: 17px;
     line-height: 1.9;
