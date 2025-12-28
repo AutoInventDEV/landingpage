@@ -472,6 +472,26 @@
                 }
             });
         });
+
+        // Scroll animations
+        const animatedElements = document.querySelectorAll('.ent-feature-showcase, .ent-stage__title, .ent-industries__title, .ent-care__title');
+
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        animatedElements.forEach(element => {
+            observer.observe(element);
+        });
     </script>
 </body>
 </html>

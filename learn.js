@@ -202,7 +202,7 @@ const articles = [
 ];
 
 // Pagination settings
-const ARTICLES_PER_PAGE = 9;
+const ARTICLES_PER_PAGE = 6;
 let currentPage = 1;
 
 const articleGrid = document.querySelector('#article-grid');
