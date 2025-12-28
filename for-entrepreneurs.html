@@ -67,26 +67,54 @@
         <!-- Features Section -->
         <section class="ent-features">
             <div class="ent-features__container">
-                <p class="ent-features__label">Your complete toolkit</p>
-                <h2 class="ent-features__title">Features</h2>
-
-                <div class="ent-features__tabs">
-                    <button class="ent-features__tab active" data-tab="ideation">Ideation</button>
-                    <button class="ent-features__tab" data-tab="patent-filing">Patent Filing</button>
-                    <button class="ent-features__tab" data-tab="post-filing">Post Filing</button>
+                <div class="ent-features__header">
+                    <p class="ent-features__label">Your complete toolkit</p>
+                    <h2 class="ent-features__title">Features</h2>
                 </div>
 
-                <div class="ent-features__content">
-                    <div class="ent-features__list" data-content="ideation">
-                        <button class="ent-feature-btn active">Abandoned Patent Explorer</button>
-                        <button class="ent-feature-btn">Idea Elevation</button>
+                <div class="ent-features__grid">
+                    <!-- Ideation Column -->
+                    <div class="ent-features__column">
+                        <h3 class="ent-features__section-title">Ideation</h3>
+                        <div class="ent-features__buttons">
+                            <button class="ent-feature-btn active" data-feature="abandoned-patent">Abandoned Patent Explorer</button>
+                            <button class="ent-feature-btn" data-feature="idea-elevation">Idea Elevation</button>
+                        </div>
                     </div>
-                    <div class="ent-features__list" data-content="patent-filing" style="display: none;">
-                        <button class="ent-feature-btn">Patentability Check</button>
-                        <button class="ent-feature-btn">Instant Patent Drafting</button>
+
+                    <!-- Dots Between Ideation and Patent Filing -->
+                    <div class="ent-features__dots-column">
+                        <div class="ent-features__dots">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span>
+                        </div>
                     </div>
-                    <div class="ent-features__list" data-content="post-filing" style="display: none;">
-                        <button class="ent-feature-btn">Manufacturer Matching</button>
+
+                    <!-- Patent Filing Column -->
+                    <div class="ent-features__column">
+                        <h3 class="ent-features__section-title">Patent Filing</h3>
+                        <div class="ent-features__buttons">
+                            <button class="ent-feature-btn" data-feature="patentability">Patentability Check</button>
+                            <button class="ent-feature-btn" data-feature="instant-patent">Instant Patent Drafting</button>
+                        </div>
+                    </div>
+
+                    <!-- Dots Between Patent Filing and Post Filing -->
+                    <div class="ent-features__dots-column">
+                        <div class="ent-features__dots">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span>
+                        </div>
+                    </div>
+
+                    <!-- Post Filing Column -->
+                    <div class="ent-features__column">
+                        <h3 class="ent-features__section-title">Post Filing</h3>
+                        <div class="ent-features__buttons">
+                            <button class="ent-feature-btn" data-feature="manufacturer">Manufacturer Matching</button>
+                        </div>
                     </div>
                 </div>
 
@@ -408,47 +436,14 @@
 
     <script src="firebase-config.js" type="module"></script>
     <script>
-        // Tab switching functionality
-        const tabs = document.querySelectorAll('.ent-features__tab');
-        const contents = document.querySelectorAll('.ent-features__list');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const targetTab = tab.dataset.tab;
-
-                // Update active tab
-                tabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-
-                // Update content
-                contents.forEach(content => {
-                    if (content.dataset.content === targetTab) {
-                        content.style.display = 'flex';
-                    } else {
-                        content.style.display = 'none';
-                    }
-                });
-            });
-        });
-
         // Feature button switching for videos
         const featureButtons = document.querySelectorAll('.ent-feature-btn');
         const featureVideos = document.querySelectorAll('.feature-video');
         const featureInfos = document.querySelectorAll('.feature-info');
 
-        // Map feature buttons to their video/info IDs
-        const featureMap = {
-            'Abandoned Patent Explorer': 'abandoned-patent',
-            'Idea Elevation': 'idea-elevation',
-            'Patentability Check': 'patentability',
-            'Instant Patent Drafting': 'instant-patent',
-            'Manufacturer Matching': 'manufacturer'
-        };
-
         featureButtons.forEach(button => {
             button.addEventListener('click', () => {
-                const featureName = button.textContent.trim();
-                const featureId = featureMap[featureName];
+                const featureId = button.dataset.feature;
 
                 if (featureId) {
                     // Update active button
