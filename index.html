@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
     <script type="module" src="firebase-config.js"></script>
     <script>
         // Scroll-based carousel effect for steps with reverse animation
@@ -41,9 +42,9 @@
     <!-- Top Navigation -->
     <nav class="top-nav">
         <div class="nav-container">
-            <div class="logo">
+            <a href="index.html" class="logo">
                 <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
-            </div>
+            </a>
             <div class="nav-right">
                 <div class="nav-links">
                     <a href="for-entrepreneurs.html">For Entrepreneurs</a>
@@ -58,8 +59,6 @@
     <main>
         <!-- Hero Section -->
         <section class="hero-section-v2">
-            <div class="hero-bg-blob hero-bg-blob--pink"></div>
-            <div class="hero-bg-blob hero-bg-blob--blue"></div>
             <div class="hero-content-v2">
                 <h1>Protect your idea<br>in <span class="underline-text">minutes</span></h1>
                 <p class="hero-subtitle-v2">AutoInvent turns your ideas into provisional patents</p>
@@ -75,6 +74,10 @@
                 </div>
                 <p class="hero-note">Be the first to try it. No spam. No commitments.</p>
             </div>
+            <div class="hero-lightbulb">
+                <dotlottie-player src="assets/lightbulb-animation.json" background="transparent" speed="1" loop autoplay></dotlottie-player>
+            </div>
+            <div class="hero-bottom-fade"></div>
         </section>
 
         <!-- Info Card Section -->
@@ -83,6 +86,10 @@
                 <p class="info-label">An unknown but powerful tool</p>
                 <h2>What is a provisional patent?</h2>
                 <p class="info-description">A provisional patent is an inexpensive way ($65) to give your invention 1 full year of protection, giving you time to build, fundraise, and test before filing a full patent.</p>
+
+                <h2>Why file now?</h2>
+                <p class="info-description">Ideas move fast. A provisional locks 1 year of protection, so you can move and share without worrying that someone will beat you to it.</p>
+
                 <button class="btn-learn-more">
                     <span>Learn More</span>
                     <svg class="arrow-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -157,19 +164,14 @@
             <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
         </div>
         <div class="footer-social-v2">
-            <a href="#" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/autoinvent0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z" fill="#9b9b9b"/>
                 </svg>
             </a>
-            <a href="#" aria-label="X (Twitter)">
+            <a href="https://x.com/autoinvent" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#9b9b9b"/>
-                </svg>
-            </a>
-            <a href="#" aria-label="YouTube">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#9b9b9b"/>
                 </svg>
             </a>
         </div>
