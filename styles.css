@@ -2785,6 +2785,116 @@ body.learn-article-page {
     margin-top: 8px;
 }
 
+/* Referral Link Display Styles */
+.referral-link-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.referral-link-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.copy-link-btn {
+    padding: 12px 24px;
+    background-color: #2FBACF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.copy-link-btn:hover {
+    background-color: #28a5b8;
+}
+
+.copy-success-message {
+    text-align: center;
+    color: #155724;
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Share Buttons */
+.share-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: white;
+}
+
+.share-btn:hover {
+    border-color: #2FBACF;
+    color: #2FBACF;
+}
+
+.share-btn--twitter:hover {
+    background-color: #1DA1F2;
+    border-color: #1DA1F2;
+    color: white;
+}
+
+.share-btn--facebook:hover {
+    background-color: #4267B2;
+    border-color: #4267B2;
+    color: white;
+}
+
+.share-btn--linkedin:hover {
+    background-color: #0077B5;
+    border-color: #0077B5;
+    color: white;
+}
+
+.share-btn--email:hover {
+    background-color: #EA4335;
+    border-color: #EA4335;
+    color: white;
+}
+
+.share-btn svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .share-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .referral-link-container {
+        flex-direction: column;
+    }
+}
+
 /* New Homepage Design */
 .hero-section-new {
     background: #fafafa;
