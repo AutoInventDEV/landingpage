@@ -228,7 +228,7 @@ async function handleEmailSubmit(emailInput, button) {
     // Show referral modal
     showReferralModal(result);
   } else {
-    showMessage(button, 'Something went wrong. Please try again.', false);
+    showMessage(button, 'Unable to connect. Please disable any ad blockers and try again.', false);
   }
 
   // Re-enable button
