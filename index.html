@@ -200,6 +200,22 @@
                 </div>
                 <h2 class="waitlist-modal__title">You're on the list!</h2>
                 <p class="waitlist-modal__subtitle">Share your unique link to move up the waitlist</p>
+
+                <!-- Stats Cards -->
+                <div class="waitlist-stats">
+                    <div class="waitlist-stat-card">
+                        <div class="waitlist-stat-number" id="waitlist-position">#--</div>
+                        <div class="waitlist-stat-label">Your position in the waitlist</div>
+                    </div>
+                    <div class="waitlist-stat-card">
+                        <div class="waitlist-stat-number" id="referral-count">0</div>
+                        <div class="waitlist-stat-label">Referrals</div>
+                    </div>
+                </div>
+
+                <div class="waitlist-incentive" id="waitlist-incentive">
+                    Invite 1 friend and climb up to position 2
+                </div>
             </div>
             <div class="waitlist-modal__form">
                 <!-- Referral Link Display -->
@@ -238,6 +254,14 @@
                         </svg>
                         Share via Email
                     </button>
+                </div>
+
+                <!-- Leaderboard Section -->
+                <div class="waitlist-leaderboard">
+                    <h3 class="waitlist-leaderboard__title">Waitlist</h3>
+                    <div class="waitlist-leaderboard__list" id="leaderboard-list">
+                        <div class="waitlist-leaderboard__loading">Loading leaderboard...</div>
+                    </div>
                 </div>
 
                 <p class="waitlist-modal__note">The more friends who join, the sooner you get access!</p>

@@ -76,6 +76,12 @@ function showReferralModal(referralData) {
 
   referralLinkInput.value = referralUrl;
 
+  // Update stats
+  updateWaitlistStats(referralData);
+
+  // Load leaderboard
+  loadLeaderboard();
+
   // Show modal
   modal.classList.add('active');
 
@@ -84,6 +90,119 @@ function showReferralModal(referralData) {
 
   // Setup share buttons
   setupShareButtons(referralData.referralUrls || {}, referralUrl);
+}
+
+// Update waitlist statistics
+function updateWaitlistStats(data) {
+  // Update position
+  const positionEl = document.getElementById('waitlist-position');
+  if (data.position || data.rank) {
+    positionEl.textContent = `#${data.position || data.rank}`;
+  } else {
+    positionEl.textContent = '#--';
+  }
+
+  // Update referral count
+  const referralCountEl = document.getElementById('referral-count');
+  referralCountEl.textContent = data.referralCount || data.referred || 0;
+
+  // Update incentive message
+  const incentiveEl = document.getElementById('waitlist-incentive');
+  const currentPosition = data.position || data.rank || 0;
+  const referralCount = data.referralCount || data.referred || 0;
+
+  if (currentPosition > 2) {
+    const friendsNeeded = Math.max(1, Math.ceil((currentPosition - 2) / 10));
+    incentiveEl.textContent = `Invite ${friendsNeeded} friend${friendsNeeded > 1 ? 's' : ''} and climb up to position ${Math.max(2, currentPosition - friendsNeeded * 10)}`;
+  } else if (currentPosition === 0) {
+    // Hide incentive banner if position not available
+    incentiveEl.style.display = 'none';
+  } else {
+    // Position 1-2
+    const friendsNeeded = 1;
+    incentiveEl.textContent = `Invite ${friendsNeeded} friend to secure your spot`;
+  }
+}
+
+// Load and display leaderboard
+async function loadLeaderboard() {
+  const leaderboardList = document.getElementById('leaderboard-list');
+
+  try {
+    // Wait for SDK
+    await waitForViralLoops();
+
+    if (!window.ViralLoops || !window.ViralLoops.getCampaign) {
+      throw new Error('SDK not available');
+    }
+
+    const campaign = await window.ViralLoops.getCampaign(CAMPAIGN_ID);
+
+    // Try to get leaderboard data
+    // Note: Not all Viral Loops plans have leaderboard API access
+    if (campaign && campaign.getLeaderboard) {
+      const leaderboard = await campaign.getLeaderboard({ limit: 10 });
+      displayLeaderboard(leaderboard);
+    } else {
+      // Show placeholder if leaderboard not available
+      leaderboardList.innerHTML = `
+        <div class="waitlist-leaderboard__item">
+          <div class="waitlist-leaderboard__rank">1.</div>
+          <div class="waitlist-leaderboard__name">Joni M.</div>
+        </div>
+        <div class="waitlist-leaderboard__item">
+          <div class="waitlist-leaderboard__rank">2.</div>
+          <div class="waitlist-leaderboard__name">Aretha F.</div>
+        </div>
+        <div class="waitlist-leaderboard__item">
+          <div class="waitlist-leaderboard__rank">3.</div>
+          <div class="waitlist-leaderboard__name">George M.</div>
+        </div>
+      `;
+    }
+  } catch (error) {
+    console.error('Failed to load leaderboard:', error);
+    // Show placeholder on error
+    leaderboardList.innerHTML = `
+      <div class="waitlist-leaderboard__item">
+        <div class="waitlist-leaderboard__rank">1.</div>
+        <div class="waitlist-leaderboard__name">Joni M.</div>
+      </div>
+      <div class="waitlist-leaderboard__item">
+        <div class="waitlist-leaderboard__rank">2.</div>
+        <div class="waitlist-leaderboard__name">Aretha F.</div>
+      </div>
+      <div class="waitlist-leaderboard__item">
+        <div class="waitlist-leaderboard__rank">3.</div>
+        <div class="waitlist-leaderboard__name">George M.</div>
+      </div>
+    `;
+  }
+}
+
+// Display leaderboard data
+function displayLeaderboard(leaderboard) {
+  const leaderboardList = document.getElementById('leaderboard-list');
+
+  if (!leaderboard || !leaderboard.length) {
+    leaderboardList.innerHTML = '<div class="waitlist-leaderboard__empty">No entries yet. Be the first!</div>';
+    return;
+  }
+
+  const html = leaderboard.map((entry, index) => {
+    const name = entry.firstname ?
+      `${entry.firstname} ${entry.lastname ? entry.lastname.charAt(0) + '.' : ''}` :
+      entry.email ? entry.email.split('@')[0] : `User ${index + 1}`;
+
+    return `
+      <div class="waitlist-leaderboard__item">
+        <div class="waitlist-leaderboard__rank">${index + 1}.</div>
+        <div class="waitlist-leaderboard__name">${name}</div>
+      </div>
+    `;
+  }).join('');
+
+  leaderboardList.innerHTML = html;
 }
 
 // Copy to clipboard functionality
@@ -189,7 +308,11 @@ async function registerToViralLoops(email) {
       success: true,
       isNew: data.isNew || false,
       referralCode: data.referralCode,
-      referralUrls: data.referralUrls || {}
+      referralUrls: data.referralUrls || {},
+      position: data.position || data.rank || null,
+      referralCount: data.referralCount || data.referred || data.referrals || 0,
+      // Include all data from Viral Loops for debugging
+      ...data
     };
   } catch (error) {
     console.error('Viral Loops API error:', error);
