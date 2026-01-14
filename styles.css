@@ -4761,7 +4761,37 @@ body.learn-article-page {
     }
 
     .ent-stage__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        grid-auto-rows: auto;
+    }
+
+    .ent-stage__card {
+        width: 100%;
+        height: auto;
+        min-height: 220px;
+        padding: 20px 16px;
+        gap: 8px;
+    }
+
+    .ent-stage__card h3 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .ent-stage__card p {
+        font-size: 13px;
+        line-height: 18px;
+    }
+
+    .ent-stage__card-bg-icon {
+        width: 50%;
+        height: 50%;
+        opacity: 0.8;
+    }
+
+    .ent-stage {
+        padding: 40px 20px;
     }
 
     .ent-care__grid {
