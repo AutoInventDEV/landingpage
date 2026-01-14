@@ -106,12 +106,17 @@ body {
     color: var(--text-primary);
     text-decoration: none;
     cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 @media (min-width: 768px) {
     .nav-links a {
-        font-size: 13px;
+        font-size: 16px;
     }
+}
+
+.nav-links a:hover {
+    color: var(--primary-orange);
 }
 
 .nav-links a.active {
@@ -134,7 +139,7 @@ body {
 
 @media (min-width: 768px) {
     .btn-primary {
-        font-size: 12px;
+        font-size: 16px;
         padding: 8px 14px;
     }
 }
@@ -706,12 +711,12 @@ body.learn-article-page {
 
 .learn-page .nav-links a,
 .learn-article-page .nav-links a {
-    font-size: 13px;
+    font-size: 16px;
 }
 
 .learn-page .btn-primary,
 .learn-article-page .btn-primary {
-    font-size: 12px;
+    font-size: 16px;
     padding: 8px 14px;
 }
 
