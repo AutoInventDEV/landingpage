@@ -393,7 +393,7 @@ if (articleGrid) {
 const scrollToArticlesBtn = document.getElementById('scroll-to-articles');
 if (scrollToArticlesBtn) {
   scrollToArticlesBtn.addEventListener('click', () => {
-    const articlesSection = document.querySelector('.learn-articles');
+    const articlesSection = document.querySelector('.learn-search');
     if (articlesSection) {
       articlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
