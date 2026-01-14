@@ -4841,7 +4841,15 @@ body.learn-article-page {
     }
 
     .ent-stage {
-        padding: 40px 20px;
+        padding: 20px 20px 40px;
+    }
+
+    .ent-stage__header {
+        margin-bottom: 32px;
+    }
+
+    .ent-stage__container {
+        gap: 32px;
     }
 
     .ent-care__grid {
