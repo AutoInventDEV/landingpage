@@ -143,6 +143,8 @@ body {
     border-radius: 100px;
     cursor: pointer;
     white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
 }
 
 @media (min-width: 768px) {

@@ -398,9 +398,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const navBtn = document.querySelector('.btn-primary.nav-btn');
   if (navBtn) {
     navBtn.addEventListener('click', () => {
-      heroEmailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => heroEmailInput.focus(), 500);
+      const waitlistSection = document.getElementById('waitlist');
+      if (waitlistSection) {
+        waitlistSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => heroEmailInput.focus(), 500);
+      }
     });
+  }
+
+  // Handle hash-based navigation (when arriving from other pages)
+  if (window.location.hash === '#waitlist') {
+    const waitlistSection = document.getElementById('waitlist');
+    if (waitlistSection && heroEmailInput) {
+      setTimeout(() => {
+        waitlistSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => heroEmailInput.focus(), 500);
+      }, 100);
+    }
   }
 
   // Modal close functionality
