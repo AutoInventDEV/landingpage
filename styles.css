@@ -820,11 +820,17 @@ body.learn-article-page {
 
 .learn-hero__bulb {
     width: 100%;
-    max-width: 320px;
+    max-width: 240px;
     height: auto;
 }
 
 @media (min-width: 480px) {
+    .learn-hero__bulb {
+        max-width: 320px;
+    }
+}
+
+@media (min-width: 640px) {
     .learn-hero__bulb {
         max-width: 400px;
     }
