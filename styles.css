@@ -118,12 +118,17 @@ body {
 }
 
 .nav-links a:hover {
-    background-color: var(--primary-orange);
-    color: white;
+    background-color: var(--light-orange);
+    color: var(--primary-orange);
 }
 
 .nav-links a.active {
     color: var(--primary-orange);
+}
+
+.nav-links a.active:hover {
+    background-color: transparent;
+    cursor: default;
 }
 
 /* Buttons */
