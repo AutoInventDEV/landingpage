@@ -2267,8 +2267,8 @@ body.learn-article-page {
     .ent-feature-btn {
         padding: 18px 32px;
         white-space: nowrap;
-        width: auto;
-        min-width: fit-content;
+        width: 240px;
+        min-width: 240px;
     }
 }
 
