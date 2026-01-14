@@ -92,6 +92,17 @@
                     <h2 class="ent-features__title">Features</h2>
                 </div>
 
+                <!-- Mobile Dropdown -->
+                <div class="ent-features__dropdown-container">
+                    <select class="ent-features__dropdown" id="feature-select">
+                        <option value="abandoned-patent">Abandoned Patent Explorer</option>
+                        <option value="idea-elevation">Idea Elevation</option>
+                        <option value="patentability">Patentability Check</option>
+                        <option value="instant-patent">Instant Patent Drafting</option>
+                        <option value="manufacturer">Manufacturer Matching</option>
+                    </select>
+                </div>
+
                 <div class="ent-features__grid">
                     <!-- Ideation Column -->
                     <div class="ent-features__column">
@@ -452,28 +463,39 @@
         const featureVideos = document.querySelectorAll('.feature-video');
         const featureInfos = document.querySelectorAll('.feature-info');
 
+        function switchFeature(featureId) {
+            if (featureId) {
+                // Update active button
+                featureButtons.forEach(btn => btn.classList.remove('active'));
+                const activeButton = document.querySelector(`[data-feature="${featureId}"]`);
+                if (activeButton) activeButton.classList.add('active');
+
+                // Hide all videos and infos
+                featureVideos.forEach(video => video.style.display = 'none');
+                featureInfos.forEach(info => info.style.display = 'none');
+
+                // Show selected video and info
+                const selectedVideo = document.getElementById(`video-${featureId}`);
+                const selectedInfo = document.getElementById(`info-${featureId}`);
+
+                if (selectedVideo) selectedVideo.style.display = 'block';
+                if (selectedInfo) selectedInfo.style.display = 'block';
+            }
+        }
+
         featureButtons.forEach(button => {
             button.addEventListener('click', () => {
-                const featureId = button.dataset.feature;
-
-                if (featureId) {
-                    // Update active button
-                    featureButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-
-                    // Hide all videos and infos
-                    featureVideos.forEach(video => video.style.display = 'none');
-                    featureInfos.forEach(info => info.style.display = 'none');
-
-                    // Show selected video and info
-                    const selectedVideo = document.getElementById(`video-${featureId}`);
-                    const selectedInfo = document.getElementById(`info-${featureId}`);
-
-                    if (selectedVideo) selectedVideo.style.display = 'block';
-                    if (selectedInfo) selectedInfo.style.display = 'block';
-                }
+                switchFeature(button.dataset.feature);
             });
         });
+
+        // Mobile dropdown handler
+        const featureDropdown = document.getElementById('feature-select');
+        if (featureDropdown) {
+            featureDropdown.addEventListener('change', (e) => {
+                switchFeature(e.target.value);
+            });
+        }
 
         // Industry tag switching for descriptions
         const industryTags = document.querySelectorAll('.ent-industry__tag');
