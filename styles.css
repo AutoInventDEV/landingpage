@@ -2715,8 +2715,20 @@ body.learn-article-page {
 
 /* Industries Section */
 .ent-industries {
-    padding: 60px 114px;
+    padding: 40px 20px;
     background: white;
+}
+
+@media (min-width: 768px) {
+    .ent-industries {
+        padding: 60px 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ent-industries {
+        padding: 60px 114px;
+    }
 }
 
 .ent-industries__container {
@@ -2726,44 +2738,76 @@ body.learn-article-page {
 }
 
 .ent-industries__label {
-    font-size: 32px;
+    font-size: 18px;
     font-weight: 400;
     color: rgba(76, 87, 98, 0.60);
     margin-bottom: 8px;
     font-family: 'DM Sans', sans-serif;
 }
 
+@media (min-width: 768px) {
+    .ent-industries__label {
+        font-size: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ent-industries__label {
+        font-size: 32px;
+    }
+}
+
 .ent-industries__title {
-    font-size: 72px;
+    font-size: 36px;
     font-weight: 500;
     color: #FF6236;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
     font-family: 'DM Sans', sans-serif;
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
+@media (min-width: 768px) {
+    .ent-industries__title {
+        font-size: 48px;
+        margin-bottom: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ent-industries__title {
+        font-size: 72px;
+    }
+}
+
 .ent-industries__tags {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 12px;
     margin-bottom: 32px;
     max-width: 900px;
     margin-left: auto;
     margin-right: auto;
 }
 
-.ent-industries__tags > span {
-    grid-column: span 2;
-}
+@media (min-width: 768px) {
+    .ent-industries__tags {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+    }
 
-.ent-industries__tags > span:nth-child(7) {
-    grid-column: 2 / 4;
-}
+    .ent-industries__tags > span {
+        grid-column: span 2;
+    }
 
-.ent-industries__tags > span:nth-child(8) {
-    grid-column: 4 / 6;
+    .ent-industries__tags > span:nth-child(7) {
+        grid-column: 2 / 4;
+    }
+
+    .ent-industries__tags > span:nth-child(8) {
+        grid-column: 4 / 6;
+    }
 }
 
 .ent-industry__tag {
@@ -2771,21 +2815,38 @@ body.learn-article-page {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 18px 14px;
-    border-radius: 16px;
-    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 500;
     font-family: 'DM Sans', sans-serif;
     outline: 2px solid;
     outline-offset: -2px;
     transition: all 0.2s ease;
     cursor: pointer;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .ent-industry__tag {
+        padding: 18px 14px;
+        border-radius: 16px;
+        font-size: 18px;
+        width: auto;
+    }
 }
 
 .ent-industry__tag svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .ent-industry__tag svg {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .ent-industry__tag:hover {
@@ -2817,9 +2878,16 @@ body.learn-article-page {
 }
 
 .ent-industries__description {
-    margin-top: 40px;
+    margin-top: 24px;
     margin-bottom: 24px;
-    min-height: 80px;
+    min-height: 60px;
+}
+
+@media (min-width: 768px) {
+    .ent-industries__description {
+        margin-top: 40px;
+        min-height: 80px;
+    }
 }
 
 .industry-description {
@@ -2827,14 +2895,29 @@ body.learn-article-page {
 }
 
 .industry-description p {
-    font-size: 24px;
+    font-size: 16px;
     font-weight: 400;
     color: rgba(26, 26, 26, 0.80);
     font-family: 'DM Sans', sans-serif;
     text-align: center;
-    line-height: 1.6;
+    line-height: 1.5;
     max-width: 900px;
     margin: 0 auto;
+    padding: 0 12px;
+}
+
+@media (min-width: 768px) {
+    .industry-description p {
+        font-size: 20px;
+        line-height: 1.6;
+        padding: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .industry-description p {
+        font-size: 24px;
+    }
 }
 
 @keyframes fadeIn {
