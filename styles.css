@@ -2767,7 +2767,7 @@ body.learn-article-page {
 
 /* Handled With Care Section */
 .ent-care {
-    padding: 60px 138px;
+    padding: 57px 131px;
     background: white;
 }
 
@@ -2778,7 +2778,7 @@ body.learn-article-page {
 }
 
 .ent-care__label {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 500;
     color: rgba(76, 87, 98, 0.60);
     margin-bottom: 0;
@@ -2786,11 +2786,11 @@ body.learn-article-page {
 }
 
 .ent-care__title {
-    font-size: 72px;
+    font-size: 68px;
     font-weight: 600;
     color: #FF6236;
-    line-height: 86.4px;
-    margin-bottom: 60px;
+    line-height: 82px;
+    margin-bottom: 57px;
     font-family: 'DM Sans', sans-serif;
     opacity: 0;
     transform: translateY(30px);
@@ -2801,16 +2801,16 @@ body.learn-article-page {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 80px;
+    gap: 76px;
     flex-wrap: wrap;
 }
 
 .ent-care__card {
-    width: 358px;
+    width: 340px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 21px;
+    gap: 20px;
 }
 
 .ent-care__icon {
@@ -2821,31 +2821,31 @@ body.learn-article-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 19px;
 }
 
 .ent-care__icon svg {
-    width: 80px;
-    height: 84px;
+    width: 76px;
+    height: 80px;
 }
 
 .ent-care__card-content {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
 }
 
 .ent-care__card h3 {
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 500;
     color: #000000;
     font-family: 'DM Sans', sans-serif;
     text-align: center;
-    line-height: 52px;
+    line-height: 49px;
 }
 
 .ent-care__card p {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 400;
     color: rgba(26, 26, 26, 0.60);
     font-family: 'DM Sans', sans-serif;

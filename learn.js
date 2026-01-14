@@ -388,3 +388,14 @@ if (articleGrid) {
     typeFilter.addEventListener('change', resetPagination);
   }
 }
+
+// Scroll to articles section when "Get Expert Insights" button is clicked
+const scrollToArticlesBtn = document.getElementById('scroll-to-articles');
+if (scrollToArticlesBtn) {
+  scrollToArticlesBtn.addEventListener('click', () => {
+    const articlesSection = document.querySelector('.learn-articles');
+    if (articlesSection) {
+      articlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+}
