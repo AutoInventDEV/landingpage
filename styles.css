@@ -703,39 +703,6 @@ body.learn-article-page {
     color: var(--text-primary);
 }
 
-.learn-page .top-nav,
-.learn-article-page .top-nav {
-    background-color: rgba(255, 255, 255, 0.92);
-    padding: 24px 40px 16px;
-}
-
-.learn-page .logo,
-.learn-article-page .logo {
-    width: 92px;
-    height: 50px;
-}
-
-.learn-page .nav-right,
-.learn-article-page .nav-right {
-    gap: 24px;
-}
-
-.learn-page .nav-links,
-.learn-article-page .nav-links {
-    gap: 24px;
-}
-
-.learn-page .nav-links a,
-.learn-article-page .nav-links a {
-    font-size: 16px;
-}
-
-.learn-page .btn-primary,
-.learn-article-page .btn-primary {
-    font-size: 16px;
-    padding: 8px 14px;
-}
-
 .learn-main {
     padding-bottom: 120px;
 }
