@@ -250,9 +250,12 @@ body {
     cursor: pointer;
     white-space: nowrap;
     text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 44px;
     min-width: 44px;
+    transition: opacity 0.2s ease;
 }
 
 @media (min-width: 768px) {
