@@ -66,6 +66,11 @@
             <a href="index.html" class="logo">
                 <img src="assets/transparentlogo.png" alt="AutoInvent Logo">
             </a>
+            <button class="hamburger-menu" id="hamburger-menu" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <div class="nav-right">
                 <div class="nav-links">
                     <a href="for-entrepreneurs.html">For Entrepreneurs</a>
@@ -73,6 +78,12 @@
                 </div>
                 <button class="btn-primary nav-btn">Join Waitlist</button>
             </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="for-entrepreneurs.html">For Entrepreneurs</a>
+            <a href="learn.html">Learn</a>
+            <button class="btn-primary mobile-menu-btn">Join Waitlist</button>
         </div>
     </nav>
 
@@ -287,5 +298,38 @@
             </div>
         </div>
     </div>
+
+    <script>
+        // Mobile hamburger menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+
+            // Handle Join Waitlist button in mobile menu
+            const mobileMenuBtn = mobileMenu.querySelector('.mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    // Scroll to waitlist section
+                    document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
 </body>
 </html>
