@@ -277,6 +277,34 @@ body {
     box-sizing: border-box;
 }
 
+/* Force consistent styling for navigation Join Waitlist button */
+.top-nav .btn-primary.nav-btn,
+.top-nav .btn-primary.nav-btn:link,
+.top-nav .btn-primary.nav-btn:visited,
+.top-nav .btn-primary.nav-btn:active {
+    background-color: var(--primary-orange) !important;
+    color: #f9f9f9 !important;
+    border-radius: 100px !important;
+    padding: 12px 20px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    border: none !important;
+}
+
+.top-nav .btn-primary.nav-btn:hover {
+    opacity: 0.9 !important;
+    color: #f9f9f9 !important;
+}
+
+@media (min-width: 768px) {
+    .top-nav .btn-primary.nav-btn,
+    .top-nav .btn-primary.nav-btn:link,
+    .top-nav .btn-primary.nav-btn:visited {
+        font-size: 16px !important;
+        padding: 12px 24px !important;
+    }
+}
+
 .btn-secondary {
     background-color: white;
     border: 2px solid var(--primary-orange);
