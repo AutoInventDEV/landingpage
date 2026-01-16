@@ -277,31 +277,46 @@ body {
     box-sizing: border-box;
 }
 
-/* Force consistent styling for navigation Join Waitlist button */
-.top-nav .btn-primary.nav-btn,
-.top-nav .btn-primary.nav-btn:link,
-.top-nav .btn-primary.nav-btn:visited,
-.top-nav .btn-primary.nav-btn:active {
-    background-color: var(--primary-orange) !important;
-    color: #f9f9f9 !important;
-    border-radius: 100px !important;
-    padding: 12px 20px !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
-    border: none !important;
+/* Navigation Waitlist Button - Exact styling for all pages */
+.nav-waitlist-btn {
+    background-color: #ff6236;
+    color: #f9f9f9;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    transition: opacity 0.2s ease;
+    box-sizing: border-box;
 }
 
-.top-nav .btn-primary.nav-btn:hover {
-    opacity: 0.9 !important;
-    color: #f9f9f9 !important;
+.nav-waitlist-btn:link,
+.nav-waitlist-btn:visited,
+.nav-waitlist-btn:active {
+    background-color: #ff6236;
+    color: #f9f9f9;
+    text-decoration: none;
+}
+
+.nav-waitlist-btn:hover {
+    opacity: 0.9;
+    color: #f9f9f9;
+    text-decoration: none;
 }
 
 @media (min-width: 768px) {
-    .top-nav .btn-primary.nav-btn,
-    .top-nav .btn-primary.nav-btn:link,
-    .top-nav .btn-primary.nav-btn:visited {
-        font-size: 16px !important;
-        padding: 12px 24px !important;
+    .nav-waitlist-btn {
+        font-size: 16px;
+        padding: 12px 24px;
     }
 }
 
