@@ -3942,7 +3942,7 @@ body.learn-article-page {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 80px 20px 10px;
+    padding: 80px 20px 60px;
     overflow: visible;
     background: linear-gradient(315deg, rgba(218, 245, 249, 0.60) 27%, rgba(255, 247, 245, 0) 51%, rgba(255, 227.44, 219.87, 0.60) 81%, rgba(255, 208, 195, 0.60) 91%, rgba(255, 207.87, 194.74, 0.60) 100%);
 }
@@ -4363,7 +4363,7 @@ body.learn-article-page {
 
 /* Info Section V2 */
 .info-section-v2 {
-    padding: 5px 20px 60px;
+    padding: 30px 20px;
     background: #ffffff;
 }
 
