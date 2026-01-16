@@ -5128,10 +5128,10 @@ body.learn-article-page {
     }
 
     .hero-email-form {
-        max-width: 90%;
+        max-width: 95%;
         flex-direction: column;
         gap: 12px;
-        padding: 20px;
+        padding: 16px;
     }
 
     .hero-email-input {
