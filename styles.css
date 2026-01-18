@@ -2750,7 +2750,7 @@ body.learn-article-page {
 }
 
 .ent-stage__label {
-    font-size: 32px;
+    font-size: clamp(16px, 4vw, 24px);
     font-weight: 500;
     color: rgba(76, 87, 98, 0.60);
     font-family: 'DM Sans', sans-serif;
@@ -2769,7 +2769,7 @@ body.learn-article-page {
 }
 
 .ent-stage__subtitle {
-    font-size: 26px;
+    font-size: clamp(14px, 3.5vw, 20px);
     font-weight: 400;
     color: rgba(76, 87, 98, 0.60);
     font-family: 'DM Sans', sans-serif;
