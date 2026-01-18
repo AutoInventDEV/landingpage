@@ -68,19 +68,15 @@ function showReferralModal(referralData) {
   const modal = document.getElementById('referralModal');
   const referralLinkInput = document.getElementById('referral-link');
 
-  // Construct referral URL
-  // Use Viral Loops provided URL or construct with your domain
-  const baseUrl = window.location.origin; // Gets current domain
-  const referralUrl = referralData.referralUrls?.default ||
-                      `${baseUrl}/?ref=${referralData.referralCode}`;
+  // Construct referral URL using Viral Loops format
+  const referralUrl = referralData.referralUrls?.referralUrl ||
+                      referralData.referralUrls?.default ||
+                      `${window.location.origin}/?referralCode=${referralData.referralCode}`;
 
   referralLinkInput.value = referralUrl;
 
   // Update stats
   updateWaitlistStats(referralData);
-
-  // Load leaderboard
-  loadLeaderboard();
 
   // Show modal
   modal.classList.add('active');
@@ -88,121 +84,27 @@ function showReferralModal(referralData) {
   // Setup copy button
   setupCopyButton(referralUrl);
 
-  // Setup share buttons
-  setupShareButtons(referralData.referralUrls || {}, referralUrl);
+  // Setup share buttons with correct URL property names
+  const shareUrls = {
+    twitter: referralData.referralUrls?.twitterRefUrl,
+    facebook: referralData.referralUrls?.facebookRefUrl,
+    linkedin: referralData.referralUrls?.linkedinRefUrl,
+    email: referralData.referralUrls?.emailRefUrl
+  };
+  setupShareButtons(shareUrls, referralUrl);
 }
 
 // Update waitlist statistics
 function updateWaitlistStats(data) {
-  // Update position
-  const positionEl = document.getElementById('waitlist-position');
-  if (data.position || data.rank) {
-    positionEl.textContent = `#${data.position || data.rank}`;
-  } else {
-    positionEl.textContent = '#--';
-  }
+  // Debug: Log all available data
+  console.log('Full Viral Loops data:', data);
+  console.log('Available properties:', Object.keys(data));
 
   // Update referral count
   const referralCountEl = document.getElementById('referral-count');
-  referralCountEl.textContent = data.referralCount || data.referred || 0;
-
-  // Update incentive message
-  const incentiveEl = document.getElementById('waitlist-incentive');
-  const currentPosition = data.position || data.rank || 0;
-  const referralCount = data.referralCount || data.referred || 0;
-
-  if (currentPosition > 2) {
-    const friendsNeeded = Math.max(1, Math.ceil((currentPosition - 2) / 10));
-    incentiveEl.textContent = `Invite ${friendsNeeded} friend${friendsNeeded > 1 ? 's' : ''} and climb up to position ${Math.max(2, currentPosition - friendsNeeded * 10)}`;
-  } else if (currentPosition === 0) {
-    // Hide incentive banner if position not available
-    incentiveEl.style.display = 'none';
-  } else {
-    // Position 1-2
-    const friendsNeeded = 1;
-    incentiveEl.textContent = `Invite ${friendsNeeded} friend to secure your spot`;
-  }
-}
-
-// Load and display leaderboard
-async function loadLeaderboard() {
-  const leaderboardList = document.getElementById('leaderboard-list');
-
-  try {
-    // Wait for SDK
-    await waitForViralLoops();
-
-    if (!window.ViralLoops || !window.ViralLoops.getCampaign) {
-      throw new Error('SDK not available');
-    }
-
-    const campaign = await window.ViralLoops.getCampaign(CAMPAIGN_ID);
-
-    // Try to get leaderboard data
-    // Note: Not all Viral Loops plans have leaderboard API access
-    if (campaign && campaign.getLeaderboard) {
-      const leaderboard = await campaign.getLeaderboard({ limit: 10 });
-      displayLeaderboard(leaderboard);
-    } else {
-      // Show placeholder if leaderboard not available
-      leaderboardList.innerHTML = `
-        <div class="waitlist-leaderboard__item">
-          <div class="waitlist-leaderboard__rank">1.</div>
-          <div class="waitlist-leaderboard__name">Joni M.</div>
-        </div>
-        <div class="waitlist-leaderboard__item">
-          <div class="waitlist-leaderboard__rank">2.</div>
-          <div class="waitlist-leaderboard__name">Aretha F.</div>
-        </div>
-        <div class="waitlist-leaderboard__item">
-          <div class="waitlist-leaderboard__rank">3.</div>
-          <div class="waitlist-leaderboard__name">George M.</div>
-        </div>
-      `;
-    }
-  } catch (error) {
-    console.error('Failed to load leaderboard:', error);
-    // Show placeholder on error
-    leaderboardList.innerHTML = `
-      <div class="waitlist-leaderboard__item">
-        <div class="waitlist-leaderboard__rank">1.</div>
-        <div class="waitlist-leaderboard__name">Joni M.</div>
-      </div>
-      <div class="waitlist-leaderboard__item">
-        <div class="waitlist-leaderboard__rank">2.</div>
-        <div class="waitlist-leaderboard__name">Aretha F.</div>
-      </div>
-      <div class="waitlist-leaderboard__item">
-        <div class="waitlist-leaderboard__rank">3.</div>
-        <div class="waitlist-leaderboard__name">George M.</div>
-      </div>
-    `;
-  }
-}
-
-// Display leaderboard data
-function displayLeaderboard(leaderboard) {
-  const leaderboardList = document.getElementById('leaderboard-list');
-
-  if (!leaderboard || !leaderboard.length) {
-    leaderboardList.innerHTML = '<div class="waitlist-leaderboard__empty">No entries yet. Be the first!</div>';
-    return;
-  }
-
-  const html = leaderboard.map((entry, index) => {
-    const name = entry.firstname ?
-      `${entry.firstname} ${entry.lastname ? entry.lastname.charAt(0) + '.' : ''}` :
-      entry.email ? entry.email.split('@')[0] : `User ${index + 1}`;
-
-    return `
-      <div class="waitlist-leaderboard__item">
-        <div class="waitlist-leaderboard__rank">${index + 1}.</div>
-        <div class="waitlist-leaderboard__name">${name}</div>
-      </div>
-    `;
-  }).join('');
-
-  leaderboardList.innerHTML = html;
+  const referralCount = data.referralCount || data.referred || data.referrals || data.totalReferrals || 0;
+  referralCountEl.textContent = referralCount;
+  console.log('Referral count:', referralCount);
 }
 
 // Copy to clipboard functionality
@@ -273,6 +175,36 @@ function setupShareButtons(referralUrls, referralUrl) {
       `mailto:?subject=${emailSubject}&body=${emailBody}`;
     window.location.href = emailUrl;
   };
+
+  // Share Other (Web Share API for native share sheet)
+  document.getElementById('share-other').onclick = async () => {
+    // Check if Web Share API is supported
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Join AutoInvent Waitlist',
+          text: shareText,
+          url: referralUrl
+        });
+        console.log('Shared successfully');
+      } catch (err) {
+        // User cancelled or error occurred
+        if (err.name !== 'AbortError') {
+          console.error('Error sharing:', err);
+        }
+      }
+    } else {
+      // Fallback: Copy to clipboard
+      try {
+        await navigator.clipboard.writeText(referralUrl);
+        alert('Link copied to clipboard! You can now share it anywhere.');
+      } catch (err) {
+        console.error('Failed to copy:', err);
+        // Final fallback: show alert with link
+        alert(`Share this link: ${referralUrl}`);
+      }
+    }
+  };
 }
 
 // Register participant to Viral Loops using SDK
@@ -311,6 +243,8 @@ async function registerToViralLoops(email) {
       referralUrls: data.referralUrls || {},
       position: data.position || data.rank || null,
       referralCount: data.referralCount || data.referred || data.referrals || 0,
+      leaderBoard: data.leaderBoard || [],
+      errors: data.errors || {},
       // Include all data from Viral Loops for debugging
       ...data
     };
