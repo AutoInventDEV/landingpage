@@ -3087,7 +3087,7 @@ body.learn-article-page {
 }
 
 .ent-industries__note {
-    font-size: 24px;
+    font-size: clamp(16px, 3vw, 20px);
     font-weight: 400;
     color: rgba(76, 87, 98, 0.60);
     font-family: 'DM Sans', sans-serif;
