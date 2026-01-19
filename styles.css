@@ -3403,6 +3403,9 @@ body.learn-article-page {
     font-weight: 400;
     color: var(--learn-muted);
     line-height: 1.4;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .waitlist-modal__form {
@@ -3486,6 +3489,9 @@ body.learn-article-page {
     font-size: 12px;
     color: var(--text-secondary);
     margin-top: 8px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* Referral Link Display Styles */
