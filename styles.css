@@ -320,6 +320,49 @@ body {
     }
 }
 
+/* Navigation Login Button - White background with orange text */
+.nav-login-btn {
+    background-color: #ffffff;
+    color: #ff6236;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px 20px;
+    border: 2px solid #ff6236;
+    border-radius: 100px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    transition: opacity 0.2s ease;
+    box-sizing: border-box;
+}
+
+.nav-login-btn:link,
+.nav-login-btn:visited,
+.nav-login-btn:active {
+    background-color: #ffffff;
+    color: #ff6236;
+    text-decoration: none;
+}
+
+.nav-login-btn:hover {
+    opacity: 0.9;
+    color: #ff6236;
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .nav-login-btn {
+        font-size: 16px;
+        padding: 12px 24px;
+    }
+}
+
 .btn-secondary {
     background-color: white;
     border: 2px solid var(--primary-orange);
