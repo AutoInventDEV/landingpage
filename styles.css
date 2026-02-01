@@ -212,6 +212,19 @@ body {
     margin-top: 8px;
 }
 
+/* Mobile Login Button - White background with orange text */
+.mobile-login-btn {
+    background-color: #ffffff !important;
+    color: #ff6236 !important;
+    border: 2px solid #ff6236 !important;
+}
+
+.mobile-login-btn:hover {
+    background-color: #ffffff !important;
+    color: #ff6236 !important;
+    opacity: 0.9;
+}
+
 /* Mobile Navigation Responsive */
 @media (max-width: 767px) {
     .hamburger-menu {
