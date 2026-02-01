@@ -217,6 +217,15 @@ body {
     background-color: #ffffff !important;
     color: #ff6236 !important;
     border: 2px solid #ff6236 !important;
+    border-radius: 100px !important;
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
 }
 
 .mobile-login-btn:hover {
