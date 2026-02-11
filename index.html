@@ -8,6 +8,17 @@
     <meta name="description" content="Protect your idea in minutes with AutoInvent. Turn your ideas into provisional patents - fast, easy, and lawyer-free. Join the waitlist today.">
 
     <script>
+        // Ensure page loads at the top
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+        // Remove hash from URL and scroll to top
+        if (window.location.hash) {
+            history.replaceState(null, null, window.location.pathname);
+        }
+        window.scrollTo(0, 0);
+    </script>
+    <script>
         // Adjust viewport for better mobile fit
         (function() {
             function setViewport() {
@@ -416,6 +427,18 @@
                     mobileMenu.classList.remove('active');
                     // Scroll to waitlist section
                     document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            // Handle Join Waitlist button in nav header
+            const navWaitlistBtn = document.querySelector('.nav-waitlist-btn');
+            if (navWaitlistBtn) {
+                navWaitlistBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
                 });
             }
         });
