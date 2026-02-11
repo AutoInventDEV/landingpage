@@ -5,54 +5,40 @@ AI-Powered Patent Protection landing page with waitlist signup functionality.
 ## Setup
 
 1. Clone this repository
-2. Copy `config.example.js` to `config.js`
-3. Fill in your Firebase credentials in `config.js`
-4. Serve the files using a local web server:
+2. Serve the files using a local web server:
    ```bash
    python3 -m http.server 8001
    ```
-5. Open `http://localhost:8001/index.html` in your browser
-
-## Firebase Configuration
-
-This project uses Firebase Firestore to store waitlist signups. You'll need to:
-
-1. Create a Firebase project at https://console.firebase.google.com
-2. Enable Firestore Database
-3. Copy your Firebase config credentials to `config.js`
-4. Set up Firestore security rules (see below)
-
-### Firestore Security Rules
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /waitlist/{document} {
-      allow create: if request.resource.data.keys().hasAll(['email', 'timestamp', 'source'])
-                    && request.resource.data.email is string
-                    && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
-                    && request.resource.data.timestamp == request.time
-                    && request.resource.data.source is string;
-
-      // Allow reading only for duplicate checking (limited queries)
-      allow read: if request.query.limit <= 10;
-    }
-  }
-}
-```
+3. Open `http://localhost:8001/index.html` in your browser
 
 ## Features
 
-- Pixel-perfect recreation of Figma design
+- Responsive landing page design
+- Email waitlist signup with Viral Loops integration
 - Email validation
-- Duplicate email detection
-- Firebase Firestore integration
-- Responsive design
-- Success/error messaging
+- Referral system for viral growth
+- 20+ educational articles about patent filing
+- Legal pages (disclaimer, privacy policy, terms of service)
+- Clean folder structure for easy maintenance
 
-## Privacy
+## Project Structure
 
-- `config.js` contains sensitive Firebase credentials and is gitignored
-- Never commit your actual credentials to the repository
-- Use `config.example.js` as a template
+```
+/
+├── index.html              # Main landing page
+├── for-entrepreneurs.html  # Entrepreneurs page
+├── learn.html             # Learning resources page
+├── assets/                # Images, icons, and static assets
+├── css/                   # Stylesheets
+│   └── styles.css
+├── js/                    # JavaScript files
+│   ├── article.js         # Article page logic
+│   ├── learn.js           # Learning page article data
+│   └── viral-loops-config.js  # Waitlist integration
+├── articles/              # 20 educational articles
+└── legal/                 # Legal pages (disclaimer, privacy, terms)
+```
+
+## Waitlist Integration
+
+This project uses [Viral Loops](https://viral-loops.com/) for waitlist management and referral tracking. The integration is configured in `js/viral-loops-config.js`.
