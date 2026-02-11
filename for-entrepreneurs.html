@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/png" href="assets/favicon.png">
 
     <!-- Structured Data for SEO -->
@@ -102,14 +102,16 @@
                     <a href="for-entrepreneurs.html" class="active">For Entrepreneurs</a>
                     <a href="learn.html">Learn</a>
                 </div>
-                <a href="index.html#waitlist" class="nav-waitlist-btn">Join Waitlist</a>
+                <a href="index.html" class="nav-waitlist-btn">Join Waitlist</a>
+                <a href="https://autoinvent.vercel.app/login" class="nav-login-btn">Login</a>
             </div>
         </div>
         <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobile-menu">
             <a href="for-entrepreneurs.html">For Entrepreneurs</a>
             <a href="learn.html">Learn</a>
-            <a href="index.html#waitlist" class="btn-primary mobile-menu-btn">Join Waitlist</a>
+            <a href="index.html" class="btn-primary mobile-menu-btn">Join Waitlist</a>
+            <a href="https://autoinvent.vercel.app/login" class="btn-primary mobile-menu-btn mobile-login-btn">Login</a>
         </div>
     </nav>
 
@@ -487,9 +489,9 @@
             </a>
         </div>
         <div class="footer-links-v2">
-            <a href="disclaimer.html" class="footer-link-v2">Disclaimer</a>
-            <a href="privacy-policy.html" class="footer-link-v2">Privacy Policy</a>
-            <a href="terms-of-service.html" class="footer-link-v2">Terms of Service</a>
+            <a href="legal/disclaimer.html" class="footer-link-v2">Disclaimer</a>
+            <a href="legal/privacy-policy.html" class="footer-link-v2">Privacy Policy</a>
+            <a href="legal/terms-of-service.html" class="footer-link-v2">Terms of Service</a>
             <a href="mailto:info@autoinvent.com" class="footer-link-v2">Contact Us</a>
         </div>
         <p class="footer-tagline-v2">AI-Powered Patent Protection for Modern Inventors.</p>
@@ -524,7 +526,6 @@
         </div>
     </div>
 
-    <script src="firebase-config.js" type="module"></script>
     <script>
         // Feature button switching for videos
         const featureButtons = document.querySelectorAll('.ent-feature-btn');
