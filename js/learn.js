@@ -6,7 +6,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['provisional', 'lawyer', 'filing', 'process'],
-    link: 'articles/can-you-file-patent-without-lawyer.html',
+    link: '/articles/can-you-file-patent-without-lawyer',
     image: 'assets/Article 1 Image.png'
   },
   {
@@ -16,7 +16,7 @@ const articles = [
     type: 'Beginner',
     readTime: '7 min read',
     keywords: ['provisional', 'patent pending', 'ppa', 'beginner', 'timeline'],
-    link: 'articles/what-is-provisional-patent.html',
+    link: '/articles/what-is-provisional-patent',
     image: 'assets/Article 2 Image.png'
   },
   {
@@ -26,7 +26,7 @@ const articles = [
     type: 'Beginner',
     readTime: '7 min read',
     keywords: ['drawings', 'sketch', 'ai', 'provisional', 'uspto', 'design'],
-    link: 'articles/how-to-turn-idea-into-patent-sketch.html',
+    link: '/articles/how-to-turn-idea-into-patent-sketch',
     image: 'assets/Article 3 Image.png'
   },
   {
@@ -36,7 +36,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['plan', 'seven day', 'provisional', 'steps', 'patent pending'],
-    link: 'articles/napkin-sketch-to-provisional-patent-7-day-plan.html',
+    link: '/articles/napkin-sketch-to-provisional-patent-7-day-plan',
     image: 'assets/Article 5 Image.png'
   },
   {
@@ -46,7 +46,7 @@ const articles = [
     type: 'Intermediate',
     readTime: '8 min read',
     keywords: ['ai', 'software', 'saas', 'algorithm', 'patent', 'uspto'],
-    link: 'articles/can-i-file-patent-on-ai-software-digital-products.html',
+    link: '/articles/can-i-file-patent-on-ai-software-digital-products',
     image: 'assets/Article 6 Image.png'
   },
   {
@@ -56,7 +56,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['startup', 'patent', 'ip', 'strategy', 'provisional'],
-    link: 'articles/do-you-need-patent-for-startup.html',
+    link: '/articles/do-you-need-patent-for-startup',
     image: 'assets/Article 9 Image.png'
   },
   {
@@ -66,7 +66,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['idea', 'ownership', 'patent', 'trade secret', 'copyright'],
-    link: 'articles/do-i-own-my-idea-without-patent.html',
+    link: '/articles/do-i-own-my-idea-without-patent',
     image: 'assets/Article 11 Image.png'
   },
   {
@@ -76,7 +76,7 @@ const articles = [
     type: 'Beginner',
     readTime: '7 min read',
     keywords: ['investors', 'pitch', 'patent pending', 'provisional', 'moat'],
-    link: 'articles/how-provisional-patent-helps-pitch-investors.html',
+    link: '/articles/how-provisional-patent-helps-pitch-investors',
     image: 'assets/Article 14 Image.png'
   },
   {
@@ -86,7 +86,7 @@ const articles = [
     type: 'Beginner',
     readTime: '9 min read',
     keywords: ['uspto', 'patent center', 'provisional', 'filing', 'steps'],
-    link: 'articles/uspto-filing-process-step-by-step.html',
+    link: '/articles/uspto-filing-process-step-by-step',
     image: 'assets/Article 18 Image.png'
   },
   {
@@ -96,7 +96,7 @@ const articles = [
     type: 'Beginner',
     readTime: '9 min read',
     keywords: ['provisional', 'patent pending', 'timeline', 'non-provisional', 'utility', 'deadline', 'planning'],
-    link: 'articles/what-happens-after-filing-provisional-patent.html',
+    link: '/articles/what-happens-after-filing-provisional-patent',
     image: 'assets/Article 10 Image.png'
   },
   {
@@ -106,7 +106,7 @@ const articles = [
     type: 'Beginner',
     readTime: '9 min read',
     keywords: ['provisional', 'mistakes', 'founder', 'disclosure', 'deadline', 'detail', 'patent pending'],
-    link: 'articles/5-mistakes-first-time-founders-provisional-patents.html',
+    link: '/articles/5-mistakes-first-time-founders-provisional-patents',
     image: 'assets/Article 12 Image.png'
   },
   {
@@ -116,7 +116,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['lean', 'budget', 'provisional', 'micro entity', 'patent pending', 'cost'],
-    link: 'articles/lean-founders-guide-protect-idea-under-100.html',
+    link: '/articles/lean-founders-guide-protect-idea-under-100',
     image: 'assets/Article 15 Image.png'
   },
   {
@@ -126,7 +126,7 @@ const articles = [
     type: 'Intermediate',
     readTime: '10 min read',
     keywords: ['tips', 'patent filing', 'prior art', 'drawings', 'embodiments', 'trade secret', 'public disclosure', 'budget', 'strategy', 'uspto'],
-    link: 'articles/top-10-patent-filing-tips-inventors.html',
+    link: '/articles/top-10-patent-filing-tips-inventors',
     image: 'assets/Article 17 Image.png'
   },
   {
@@ -136,7 +136,7 @@ const articles = [
     type: 'Intermediate',
     readTime: '10 min read',
     keywords: ['specification', 'claims', 'enablement', 'drawings', 'embodiments', 'patent writing', 'uspto'],
-    link: 'articles/how-to-write-effective-patent-specification.html',
+    link: '/articles/how-to-write-effective-patent-specification',
     image: 'assets/Article 20 Image.png'
   },
   {
@@ -146,7 +146,7 @@ const articles = [
     type: 'Beginner',
     readTime: '9 min read',
     keywords: ['provisional', 'validate', 'launch', 'mvp', 'beta', 'patent pending', 'timeline', 'product'],
-    link: 'articles/how-to-use-provisional-patent-validate-launch-product.html',
+    link: '/articles/how-to-use-provisional-patent-validate-launch-product',
     image: 'assets/Article 13 Image.png'
   },
   {
@@ -156,7 +156,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['micro entity', 'fees', 'uspto', 'small entity', 'cost savings', 'certification'],
-    link: 'articles/micro-entity-status-cost-savings.html',
+    link: '/articles/micro-entity-status-cost-savings',
     image: 'assets/Article 16 Image.png'
   },
   {
@@ -166,7 +166,7 @@ const articles = [
     type: 'Intermediate',
     readTime: '10 min read',
     keywords: ['timeline', 'deadlines', 'provisional', 'non-provisional', 'office action', 'pct', 'foreign filing', 'maintenance'],
-    link: 'articles/patent-timeline-key-deadlines.html',
+    link: '/articles/patent-timeline-key-deadlines',
     image: 'assets/Article 19 Image.png'
   },
   {
@@ -176,7 +176,7 @@ const articles = [
     type: 'Beginner',
     readTime: '9 min read',
     keywords: ['provisional', 'utility', 'non-provisional', 'comparison', 'strategy'],
-    link: 'articles/provisional-vs-utility-patents.html',
+    link: '/articles/provisional-vs-utility-patents',
     image: 'assets/Article 4 Image.png'
   },
   {
@@ -186,7 +186,7 @@ const articles = [
     type: 'Intermediate',
     readTime: '9 min read',
     keywords: ['abandoned', 'expired', 'patent', 'improvement', 'prior art', 'uspto'],
-    link: 'articles/how-to-find-abandoned-patents-improve-refile.html',
+    link: '/articles/how-to-find-abandoned-patents-improve-refile',
     image: 'assets/Article 7 Image.png'
   },
   {
@@ -196,7 +196,7 @@ const articles = [
     type: 'Beginner',
     readTime: '8 min read',
     keywords: ['students', 'student', 'university', 'micro entity', 'provisional', 'patent pending', 'ip policy', 'class project'],
-    link: 'articles/can-students-file-patents.html',
+    link: '/articles/can-students-file-patents',
     image: 'assets/Article 8 Image.png'
   }
 ];
