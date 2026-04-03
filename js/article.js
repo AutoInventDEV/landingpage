@@ -7,7 +7,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'can-you-file-patent-without-lawyer.html',
+    link: '/articles/can-you-file-patent-without-lawyer',
     image: '../assets/Article 1 Image.png'
   },
   {
@@ -17,7 +17,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '7 min read',
-    link: 'what-is-provisional-patent.html',
+    link: '/articles/what-is-provisional-patent',
     image: '../assets/Article 2 Image.png'
   },
   {
@@ -27,7 +27,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '7 min read',
-    link: 'how-to-turn-idea-into-patent-sketch.html',
+    link: '/articles/how-to-turn-idea-into-patent-sketch',
     image: '../assets/Article 3 Image.png'
   },
   {
@@ -37,7 +37,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '9 min read',
-    link: 'provisional-vs-utility-patents.html',
+    link: '/articles/provisional-vs-utility-patents',
     image: '../assets/Article 4 Image.png'
   },
   {
@@ -47,7 +47,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'napkin-sketch-to-provisional-patent-7-day-plan.html',
+    link: '/articles/napkin-sketch-to-provisional-patent-7-day-plan',
     image: '../assets/Article 5 Image.png'
   },
   {
@@ -57,7 +57,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Intermediate',
     readTime: '8 min read',
-    link: 'can-i-file-patent-on-ai-software-digital-products.html',
+    link: '/articles/can-i-file-patent-on-ai-software-digital-products',
     image: '../assets/Article 6 Image.png'
   },
   {
@@ -67,7 +67,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Intermediate',
     readTime: '9 min read',
-    link: 'how-to-find-abandoned-patents-improve-refile.html',
+    link: '/articles/how-to-find-abandoned-patents-improve-refile',
     image: '../assets/Article 7 Image.png'
   },
   {
@@ -77,7 +77,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'can-students-file-patents.html',
+    link: '/articles/can-students-file-patents',
     image: '../assets/Article 8 Image.png'
   },
   {
@@ -87,7 +87,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'do-you-need-patent-for-startup.html',
+    link: '/articles/do-you-need-patent-for-startup',
     image: '../assets/Article 9 Image.png'
   },
   {
@@ -97,7 +97,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '9 min read',
-    link: 'what-happens-after-filing-provisional-patent.html',
+    link: '/articles/what-happens-after-filing-provisional-patent',
     image: '../assets/Article 10 Image.png'
   },
   {
@@ -107,7 +107,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'do-i-own-my-idea-without-patent.html',
+    link: '/articles/do-i-own-my-idea-without-patent',
     image: '../assets/Article 11 Image.png'
   },
   {
@@ -117,7 +117,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '9 min read',
-    link: '5-mistakes-first-time-founders-provisional-patents.html',
+    link: '/articles/5-mistakes-first-time-founders-provisional-patents',
     image: '../assets/Article 12 Image.png'
   },
   {
@@ -127,7 +127,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '9 min read',
-    link: 'how-to-use-provisional-patent-validate-launch-product.html',
+    link: '/articles/how-to-use-provisional-patent-validate-launch-product',
     image: '../assets/Article 13 Image.png'
   },
   {
@@ -137,7 +137,7 @@ const allArticles = [
     category: 'Funding',
     type: 'Beginner',
     readTime: '7 min read',
-    link: 'how-provisional-patent-helps-pitch-investors.html',
+    link: '/articles/how-provisional-patent-helps-pitch-investors',
     image: '../assets/Article 14 Image.png'
   },
   {
@@ -147,7 +147,7 @@ const allArticles = [
     category: 'Strategy',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'lean-founders-guide-protect-idea-under-100.html',
+    link: '/articles/lean-founders-guide-protect-idea-under-100',
     image: '../assets/Article 15 Image.png'
   },
   {
@@ -157,7 +157,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '8 min read',
-    link: 'micro-entity-status-cost-savings.html',
+    link: '/articles/micro-entity-status-cost-savings',
     image: '../assets/Article 16 Image.png'
   },
   {
@@ -167,7 +167,7 @@ const allArticles = [
     category: 'Process',
     type: 'Intermediate',
     readTime: '10 min read',
-    link: 'top-10-patent-filing-tips-inventors.html',
+    link: '/articles/top-10-patent-filing-tips-inventors',
     image: '../assets/Article 17 Image.png'
   },
   {
@@ -177,7 +177,7 @@ const allArticles = [
     category: 'Process',
     type: 'Beginner',
     readTime: '9 min read',
-    link: 'uspto-filing-process-step-by-step.html',
+    link: '/articles/uspto-filing-process-step-by-step',
     image: '../assets/Article 18 Image.png'
   },
   {
@@ -187,7 +187,7 @@ const allArticles = [
     category: 'Process',
     type: 'Intermediate',
     readTime: '10 min read',
-    link: 'patent-timeline-key-deadlines.html',
+    link: '/articles/patent-timeline-key-deadlines',
     image: '../assets/Article 19 Image.png'
   },
   {
@@ -197,20 +197,16 @@ const allArticles = [
     category: 'Process',
     type: 'Intermediate',
     readTime: '10 min read',
-    link: 'how-to-write-effective-patent-specification.html',
+    link: '/articles/how-to-write-effective-patent-specification',
     image: '../assets/Article 20 Image.png'
   }
 ];
 
-// Get current article ID from the page filename
+// Map the clean URL slug back to the article entry for related resources.
 const getCurrentArticleId = () => {
-  const path = window.location.pathname;
-  const filename = path.split('/').pop();
-
-  if (filename === 'can-you-file-patent-without-lawyer.html') return 1;
-
-  const match = filename.match(/learn-article-(\d+)\.html/);
-  return match ? parseInt(match[1], 10) : 1;
+  const slug = window.location.pathname.replace(/\/$/, '').split('/').pop()?.replace(/\.html$/, '');
+  const currentArticle = allArticles.find(article => article.link.split('/').pop() === slug);
+  return currentArticle?.id ?? 1;
 };
 
 // Get related articles (different from current, same category preferred)
@@ -326,7 +322,7 @@ const renderMoreArticles = () => {
   const seeMoreBtn = document.querySelector('.article-more__cta');
   if (seeMoreBtn) {
     seeMoreBtn.addEventListener('click', () => {
-      window.location.href = '../learn.html';
+      window.location.href = '/learn';
     });
   }
 };
