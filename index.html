@@ -181,7 +181,7 @@
                     <a href="/for-entrepreneurs">For Entrepreneurs</a>
                     <a href="/learn">Learn</a>
                 </div>
-                <a href="#waitlist" class="nav-waitlist-btn">Join Waitlist</a>
+                <a href="https://autoinvent.app/signup" class="nav-waitlist-btn">Start Free</a>
                 <a href="https://autoinvent.vercel.app/login" class="nav-login-btn">Login</a>
             </div>
         </div>
@@ -189,7 +189,7 @@
         <div class="mobile-menu" id="mobile-menu">
             <a href="/for-entrepreneurs">For Entrepreneurs</a>
             <a href="/learn">Learn</a>
-            <button class="btn-primary mobile-menu-btn">Join Waitlist</button>
+            <a href="https://autoinvent.app/signup" class="btn-primary mobile-menu-btn">Start Free</a>
             <a href="https://autoinvent.vercel.app/login" class="btn-primary mobile-menu-btn mobile-login-btn">Login</a>
         </div>
     </nav>
@@ -207,11 +207,11 @@
                     <span class="hero-badge">Lawyer-free</span>
                 </div>
                 <div class="hero-divider"></div>
-                <div class="hero-email-form" id="waitlist">
-                    <input type="email" id="hero-email" placeholder="Email Address" class="hero-email-input">
-                    <button id="hero-submit" class="btn-primary hero-submit-btn">Join Waitlist</button>
+                <div class="hero-cta-buttons">
+                    <a href="https://autoinvent.app/signup" class="hero-cta-primary">Get Started</a>
+                    <a href="#how-it-works" class="hero-cta-secondary">See How It Works</a>
                 </div>
-                <p class="hero-note">Be the first to try it. No spam. No commitments.</p>
+                <p class="hero-note">File your provisional patent online in minutes</p>
             </div>
             <div class="hero-lightbulb">
                 <dotlottie-player src="assets/lightbulb-animation.json" background="transparent" speed="1" loop autoplay></dotlottie-player>
@@ -240,7 +240,7 @@
         </section>
 
         <!-- How It Works Section -->
-        <section class="how-it-works-v2">
+        <section class="how-it-works-v2" id="how-it-works">
             <div class="section-header-v2">
                 <p class="section-label">Simple steps to patent protection</p>
                 <h2>How AutoInvent works</h2>
@@ -289,11 +289,7 @@
         <section class="final-cta-v2">
             <h2>Ready to protect your invention?</h2>
             <p class="cta-subtitle-v2">Join thousands of inventors who trust AutoInvent<br>for fast, reliable patent protection.</p>
-            <div class="cta-email-form">
-                <input type="email" id="cta-email" placeholder="Email Address" class="cta-email-input">
-                <button id="cta-submit" class="btn-primary cta-submit-btn">Join Waitlist</button>
-            </div>
-            <p class="cta-note-v2">Be the first to try it. No spam. No commitments.</p>
+            <a href="https://autoinvent.app/signup" class="hero-cta-primary">Get Started</a>
         </section>
     </main>
 
@@ -419,26 +415,15 @@
                 });
             });
 
-            // Handle Join Waitlist button in mobile menu
-            const mobileMenuBtn = mobileMenu.querySelector('.mobile-menu-btn');
-            if (mobileMenuBtn) {
-                mobileMenuBtn.addEventListener('click', function() {
-                    hamburger.classList.remove('active');
-                    mobileMenu.classList.remove('active');
-                    // Scroll to waitlist section
-                    document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
-                });
-            }
-
-            // Handle Join Waitlist button in nav header
-            const navWaitlistBtn = document.querySelector('.nav-waitlist-btn');
-            if (navWaitlistBtn) {
-                navWaitlistBtn.addEventListener('click', function(e) {
+            // Smooth scroll for "See how it works" button
+            const seeHowBtn = document.querySelector('.hero-cta-secondary');
+            if (seeHowBtn) {
+                seeHowBtn.addEventListener('click', function(e) {
                     e.preventDefault();
-                    window.scrollTo({
-                        top: 0,
-                        behavior: 'smooth'
-                    });
+                    const target = document.getElementById('how-it-works');
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
                 });
             }
         });
